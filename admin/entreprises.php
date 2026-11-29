@@ -2,6 +2,7 @@
 require '../includes/auth.php';
 exigerRole('admin');
 require '../config/db.php';
+require '../includes/app.php';
 
 if (empty($_SESSION['jeton'])) {
     $_SESSION['jeton'] = bin2hex(random_bytes(32));
@@ -22,38 +23,27 @@ $entreprises = $pdo->query('SELECT e.*, u.email FROM entreprise e
     JOIN utilisateur u ON u.id_utilisateur = e.id_utilisateur
     ORDER BY e.est_validee, e.nom')->fetchAll();
 
-function e($texte) {
-    return htmlspecialchars($texte ?? '', ENT_QUOTES, 'UTF-8');
-}
+entete('Entreprises');
 ?>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Entreprises</title>
-    <link rel="stylesheet" href="../assets/style.css">
-</head>
 <body>
-    <h1>Validation des entreprises</h1>
+    <?php include '../includes/nav.php'; ?>
+    <main>
+        <h1>Validation des entreprises</h1>
+        <?php if (!$entreprises): ?><p class="bloc discret">Aucune entreprise enregistrée.</p><?php endif; ?>
 
-    <?php if (!$entreprises): ?>
-        <p>Aucune entreprise enregistrée.</p>
-    <?php endif; ?>
-
-    <?php foreach ($entreprises as $ent): ?>
-    <form method="post">
-        <p><strong><?= e($ent['nom']) ?></strong> (<?= e($ent['email']) ?>)</p>
-        <p>État : <?= $ent['est_validee'] ? 'Validée' : 'En attente' ?></p>
-        <input type="hidden" name="jeton" value="<?= e($_SESSION['jeton']) ?>">
-        <input type="hidden" name="id" value="<?= (int) $ent['id_entreprise'] ?>">
-        <input type="hidden" name="etat" value="<?= $ent['est_validee'] ? '0' : '1' ?>">
-        <button type="submit">
-            <?= $ent['est_validee'] ? 'Retirer la validation' : 'Valider' ?>
-        </button>
-    </form>
-    <br>
-    <?php endforeach; ?>
-
-    <p><a href="index.php">Retour</a></p>
+        <?php foreach ($entreprises as $ent): ?>
+        <form method="post" class="bloc">
+            <h2><?= e($ent['nom']) ?></h2>
+            <p class="discret"><?= e($ent['email']) ?></p>
+            <p><span class="etiquette"><?= $ent['est_validee'] ? 'Validée' : 'En attente' ?></span></p>
+            <input type="hidden" name="jeton" value="<?= e($_SESSION['jeton']) ?>">
+            <input type="hidden" name="id" value="<?= (int) $ent['id_entreprise'] ?>">
+            <input type="hidden" name="etat" value="<?= $ent['est_validee'] ? '0' : '1' ?>">
+            <button type="submit" class="<?= $ent['est_validee'] ? 'secondaire' : '' ?>">
+                <?= $ent['est_validee'] ? 'Retirer la validation' : 'Valider' ?>
+            </button>
+        </form>
+        <?php endforeach; ?>
+    </main>
 </body>
 </html>

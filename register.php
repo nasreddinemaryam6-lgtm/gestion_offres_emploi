@@ -1,5 +1,6 @@
 <?php
 require 'config/db.php';
+require 'includes/app.php';
 
 $erreurs = [];
 $succes = false;
@@ -13,7 +14,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $role       = $_POST['role'] ?? '';
     $motDePasse = $_POST['mot_de_passe'] ?? '';
 
-    // Vérification des champs
     if ($nom === '' || $prenom === '') $erreurs[] = 'Le nom et le prénom sont obligatoires.';
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $erreurs[] = 'Adresse e-mail invalide.';
     if (strlen($motDePasse) < 8) $erreurs[] = 'Mot de passe : 8 caractères minimum.';
@@ -36,45 +36,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-function e($texte) {
-    return htmlspecialchars($texte, ENT_QUOTES, 'UTF-8');
-}
+entete('Inscription');
 ?>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Inscription</title>
-    <style>
-        body { font-family: Arial, sans-serif; max-width: 400px; margin: 40px auto; }
-        input, select, button { width: 100%; padding: 8px; margin: 6px 0; box-sizing: border-box; }
-        .erreur { color: red; }
-        .succes { color: green; }
-    </style>
-</head>
 <body>
-    <h1>Créer un compte</h1>
-
-    <?php foreach ($erreurs as $erreur): ?>
-        <p class="erreur"><?= e($erreur) ?></p>
-    <?php endforeach; ?>
-
-    <?php if ($succes): ?>
-        <p class="succes">Compte créé avec succès !</p>
-    <?php endif; ?>
-
-    <form method="post">
-        <input type="text" name="nom" placeholder="Nom" value="<?= e($nom) ?>" required>
-        <input type="text" name="prenom" placeholder="Prénom" value="<?= e($prenom) ?>" required>
-        <input type="email" name="email" placeholder="E-mail" value="<?= e($email) ?>" required>
-        <input type="tel" name="telephone" placeholder="Téléphone" value="<?= e($telephone) ?>">
-        <input type="password" name="mot_de_passe" placeholder="Mot de passe" minlength="8" required>
-        <select name="role" required>
-            <option value="">-- Je suis --</option>
-            <option value="candidat">Candidat</option>
-            <option value="entreprise">Entreprise</option>
-        </select>
-        <button type="submit">S'inscrire</button>
-    </form>
+    <div class="auth">
+        <?php logo(); ?>
+        <div class="bloc">
+            <h1>Créer un compte</h1>
+            <?php foreach ($erreurs as $erreur): ?><p class="erreur"><?= e($erreur) ?></p><?php endforeach; ?>
+            <?php if ($succes): ?><p class="succes">Compte créé avec succès ! <a href="login.php">Se connecter</a></p><?php endif; ?>
+            <form method="post">
+                <input type="text" name="nom" placeholder="Nom" value="<?= e($nom) ?>" required>
+                <input type="text" name="prenom" placeholder="Prénom" value="<?= e($prenom) ?>" required>
+                <input type="email" name="email" placeholder="E-mail" value="<?= e($email) ?>" required>
+                <input type="tel" name="telephone" placeholder="Téléphone" value="<?= e($telephone) ?>">
+                <input type="password" name="mot_de_passe" placeholder="Mot de passe (8 caractères minimum)" minlength="8" required>
+                <select name="role" required>
+                    <option value="">-- Je suis --</option>
+                    <option value="candidat">Candidat</option>
+                    <option value="entreprise">Entreprise</option>
+                </select>
+                <button type="submit">S'inscrire</button>
+            </form>
+        </div>
+        <p>Déjà inscrit ? <a href="login.php">Se connecter</a></p>
+    </div>
 </body>
 </html>

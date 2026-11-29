@@ -1,9 +1,18 @@
 <?php
 require '../includes/auth.php';
 exigerRole('entreprise');
+require '../includes/app.php';
+
+entete('Espace entreprise');
 ?>
-<meta charset="UTF-8">
-<h1>Espace entreprise</h1>
-<p>Bienvenue <?= htmlspecialchars($_SESSION['prenom']) ?></p>
-<a href="../profil.php">Mon profil</a> |
-<a href="../logout.php">Se déconnecter</a>
+<body>
+    <?php include '../includes/nav.php'; ?>
+    <main>
+        <div class="banniere">
+            <h1>Bonjour <?= e($_SESSION['prenom']) ?></h1>
+            <p>Espace entreprise</p>
+        </div>
+        <div class="bloc discret">Le profil de votre entreprise, vos offres et les candidatures reçues seront disponibles ici.</div>
+    </main>
+</body>
+</html>

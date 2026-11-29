@@ -2,6 +2,7 @@
 require '../includes/auth.php';
 exigerRole('admin');
 require '../config/db.php';
+require '../includes/app.php';
 
 if (empty($_SESSION['jeton'])) {
     $_SESSION['jeton'] = bin2hex(random_bytes(32));
@@ -43,38 +44,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $categories = $pdo->query('SELECT * FROM categorie ORDER BY libelle')->fetchAll();
 
-function e($texte) {
-    return htmlspecialchars($texte ?? '', ENT_QUOTES, 'UTF-8');
-}
+entete('Catégories');
 ?>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Catégories</title>
-    <link rel="stylesheet" href="../assets/style.css">
-</head>
 <body>
-    <h1>Catégories d'emploi</h1>
-    <p><?= e($message) ?></p>
+    <?php include '../includes/nav.php'; ?>
+    <main>
+        <h1>Catégories d'emploi</h1>
+        <?php if ($message): ?><p class="bloc"><?= e($message) ?></p><?php endif; ?>
 
-    <form method="post">
-        <input type="hidden" name="jeton" value="<?= e($_SESSION['jeton']) ?>">
-        <input type="text" name="libelle" placeholder="Nouvelle catégorie" maxlength="80" required>
-        <button type="submit" name="action" value="ajouter">Ajouter</button>
-    </form>
+        <form method="post" class="bloc ligne">
+            <input type="hidden" name="jeton" value="<?= e($_SESSION['jeton']) ?>">
+            <input type="text" name="libelle" placeholder="Nouvelle catégorie" maxlength="80" required>
+            <button type="submit" name="action" value="ajouter">Ajouter</button>
+        </form>
 
-    <?php foreach ($categories as $c): ?>
-    <form method="post">
-        <input type="hidden" name="jeton" value="<?= e($_SESSION['jeton']) ?>">
-        <input type="hidden" name="id" value="<?= (int) $c['id_categorie'] ?>">
-        <input type="text" name="libelle" value="<?= e($c['libelle']) ?>" maxlength="80" required>
-        <button type="submit" name="action" value="modifier">Modifier</button>
-        <button type="submit" name="action" value="supprimer"
-                onclick="return confirm('Supprimer cette catégorie ?');">Supprimer</button>
-    </form>
-    <?php endforeach; ?>
-
-    <p><a href="index.php">Retour</a></p>
+        <?php foreach ($categories as $c): ?>
+        <form method="post" class="bloc ligne">
+            <input type="hidden" name="jeton" value="<?= e($_SESSION['jeton']) ?>">
+            <input type="hidden" name="id" value="<?= (int) $c['id_categorie'] ?>">
+            <input type="text" name="libelle" value="<?= e($c['libelle']) ?>" maxlength="80" required>
+            <button type="submit" name="action" value="modifier" class="secondaire">Modifier</button>
+            <button type="submit" name="action" value="supprimer" class="danger"
+                    onclick="return confirm('Supprimer cette catégorie ?');">Supprimer</button>
+        </form>
+        <?php endforeach; ?>
+    </main>
 </body>
 </html>

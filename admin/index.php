@@ -1,13 +1,33 @@
 <?php
 require '../includes/auth.php';
 exigerRole('admin');
+require '../config/db.php';
+require '../includes/app.php';
+
+$cartes = [
+    ['Utilisateurs', 'utilisateurs.php', 'SELECT COUNT(*) FROM utilisateur'],
+    ['Entreprises en attente', 'entreprises.php', 'SELECT COUNT(*) FROM entreprise WHERE est_validee = 0'],
+    ['Offres', 'offres.php', 'SELECT COUNT(*) FROM offre_emploi'],
+    ['Catégories', 'categories.php', 'SELECT COUNT(*) FROM categorie'],
+];
+
+entete('Administration');
 ?>
-<meta charset="UTF-8">
-<h1>Espace administrateur</h1>
-<p>Bienvenue <?= htmlspecialchars($_SESSION['prenom']) ?></p>
-<a href="utilisateurs.php">Gérer les utilisateurs</a> |
-<a href="entreprises.php">Valider les entreprises</a> |
-<a href="categories.php">Gérer les catégories</a> |
-<a href="offres.php">Superviser les offres</a> |
-<a href="../profil.php">Mon profil</a> |
-<a href="../logout.php">Se déconnecter</a>
+<body>
+    <?php include '../includes/nav.php'; ?>
+    <main>
+        <div class="banniere">
+            <h1>Bonjour <?= e($_SESSION['prenom']) ?></h1>
+            <p>Voici l'activité de la plateforme.</p>
+        </div>
+        <div class="cartes">
+            <?php foreach ($cartes as [$titre, $page, $sql]): ?>
+                <a class="carte" href="<?= $page ?>">
+                    <strong class="chiffre"><?= (int) $pdo->query($sql)->fetchColumn() ?></strong>
+                    <?= e($titre) ?>
+                </a>
+            <?php endforeach; ?>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,6 +1,7 @@
 <?php
 session_start();
 require 'config/db.php';
+require 'includes/app.php';
 
 $erreur = '';
 $email = '';
@@ -23,31 +24,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     $erreur = 'E-mail ou mot de passe incorrect.';
 }
+
+entete('Connexion');
 ?>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Connexion</title>
-    <style>
-        body { font-family: Arial, sans-serif; max-width: 400px; margin: 40px auto; }
-        input, button { width: 100%; padding: 8px; margin: 6px 0; box-sizing: border-box; }
-        .erreur { color: red; }
-    </style>
-</head>
 <body>
-    <h1>Connexion</h1>
-
-    <?php if ($erreur): ?>
-        <p class="erreur"><?= htmlspecialchars($erreur) ?></p>
-    <?php endif; ?>
-
-    <form method="post">
-        <input type="email" name="email" placeholder="E-mail"
-               value="<?= htmlspecialchars($email) ?>" required>
-        <input type="password" name="mot_de_passe" placeholder="Mot de passe" required>
-        <button type="submit">Se connecter</button>
-    </form>
-    <p>Pas de compte ? <a href="register.php">S'inscrire</a></p>
+    <div class="auth">
+        <?php logo(); ?>
+        <div class="bloc">
+            <h1>Connexion</h1>
+            <?php if ($erreur): ?><p class="erreur"><?= e($erreur) ?></p><?php endif; ?>
+            <form method="post">
+                <input type="email" name="email" placeholder="E-mail" value="<?= e($email) ?>" required>
+                <input type="password" name="mot_de_passe" placeholder="Mot de passe" required>
+                <button type="submit">Se connecter</button>
+            </form>
+        </div>
+        <p>Pas de compte ? <a href="register.php">S'inscrire</a></p>
+    </div>
 </body>
 </html>
