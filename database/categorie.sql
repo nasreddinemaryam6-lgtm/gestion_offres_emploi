@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS categorie (
+    id_categorie INT AUTO_INCREMENT PRIMARY KEY,
+    libelle      VARCHAR(80) NOT NULL UNIQUE
+);
