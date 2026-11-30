@@ -16,9 +16,16 @@ function lien($chemin, $texte) {
         lien('admin/entreprises.php', 'Entreprises');
         lien('admin/offres.php', 'Offres');
         lien('admin/categories.php', 'Catégories');
-    } elseif ($role !== '') {
-        // Les pages des autres modules s'ajoutent ici
-        lien($role . '/index.php', 'Mon espace');
+    } elseif ($role === 'candidat') {
+        lien('candidat/index.php', 'Mon espace');
+        lien('candidat/profil.php', 'Profil candidat');
+        lien('candidat/offres.php', 'Offres d\'emploi');
+        lien('candidat/candidatures.php', 'Mes candidatures');
+    } elseif ($role === 'entreprise') {
+        lien('entreprise/index.php', 'Mon espace');
+        lien('entreprise/profil.php', 'Mon entreprise');
+        lien('entreprise/offres.php', 'Mes offres');
+        lien('entreprise/candidatures.php', 'Candidatures reçues');
     }
     ?>
     <div class="bas">
