@@ -1,18 +1,13 @@
-USE gestion_emploi;
-
 CREATE TABLE IF NOT EXISTS candidature (
-    id_candidature INT AUTO_INCREMENT PRIMARY KEY,
-    id_offre INT NOT NULL,
-    id_candidat INT NOT NULL,
-    message TEXT,
-    statut ENUM('en_attente', 'acceptee', 'refusee')
-        NOT NULL DEFAULT 'en_attente',
-    date_candidature DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-
-    UNIQUE KEY uq_candidature_offre_candidat (id_offre, id_candidat),
-
-    FOREIGN KEY (id_offre)
-        REFERENCES offre_emploi(id_offre) ON DELETE CASCADE,
-    FOREIGN KEY (id_candidat)
-        REFERENCES utilisateur(id_utilisateur) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+    id_candidature    INT AUTO_INCREMENT PRIMARY KEY,
+    id_candidat       INT NOT NULL,
+    id_offre          INT NOT NULL,
+    cv                VARCHAR(255) NOT NULL,
+    lettre_motivation TEXT NOT NULL,
+    date_candidature  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    statut            ENUM('envoyee','en_examen','preselectionnee','entretien_planifie','acceptee','refusee') NOT NULL DEFAULT 'envoyee',
+    date_entretien    DATETIME NULL,
+    UNIQUE (id_candidat, id_offre),
+    FOREIGN KEY (id_candidat) REFERENCES profil_candidat(id_candidat) ON DELETE CASCADE,
+    FOREIGN KEY (id_offre) REFERENCES offre_emploi(id_offre) ON DELETE CASCADE
+);
