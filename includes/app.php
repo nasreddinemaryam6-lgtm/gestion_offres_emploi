@@ -10,14 +10,14 @@ function e($texte) {
 function entete($titre) {
     echo '<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">'
        . '<meta name="viewport" content="width=device-width, initial-scale=1">'
-       . '<meta name="theme-color" content="#B2F5EA">'
+       . '<meta name="theme-color" content="#ffffff">'
        . '<title>' . e($titre) . ' - ' . APP_NOM . '</title>'
        . '<link rel="icon" href="' . APP_BASE . 'assets/logo.svg">'
        . '<link rel="preconnect" href="https://fonts.googleapis.com">'
        . '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-       . '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap">'
-       . '<link rel="stylesheet" href="' . APP_BASE . 'assets/style.css?v=3">'
-       . '<script src="' . APP_BASE . 'assets/ui.js?v=3" defer></script></head>';
+       . '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">'
+       . '<link rel="stylesheet" href="' . APP_BASE . 'assets/style.css?v=4">'
+       . '<script src="' . APP_BASE . 'assets/ui.js?v=4" defer></script></head>';
 }
 
 function logo($classe = '') {
@@ -161,7 +161,7 @@ function donut(array $parts, $centre = '', $legendeCentre = '') {
 
 function anneau($pourcentage, $texte = null) {
     $p = max(0, min(100, (int) $pourcentage));
-    return '<div class="anneau" style="--p:' . $p . '"><svg viewBox="0 0 120 120" aria-hidden="true">'
+    return '<div class="anneau" style="--pc:' . $p . '"><svg viewBox="0 0 120 120" aria-hidden="true">'
          . '<defs><linearGradient id="gAnneau" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6EE7C8"/><stop offset="1" stop-color="#0b7a5c"/></linearGradient></defs>'
          . '<circle class="fond" cx="60" cy="60" r="50" pathLength="100"/>'
          . '<circle class="val" cx="60" cy="60" r="50" pathLength="100"/></svg>'

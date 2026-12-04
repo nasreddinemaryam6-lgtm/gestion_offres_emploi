@@ -213,9 +213,9 @@ entete('Candidatures reçues');
                 <div class="puces-filtre" data-cible="#tableau-cand">
                     <button type="button" class="actif" data-valeur="">Toutes (<?= count($candidatures) ?>)</button>
                     <?php foreach (STATUTS_ORDRE as $cle): if (in_array($cle, $presents, true)): ?>
-                        <button type="button" data-valeur="<?= e($cle) ?>"><?= e($libelles[$cle] ?? $cle) ?></button>
+                        <button type="button" data-valeur="<?= e($cle) ?>"><?= e(STATUTS_TITRE[$cle] ?? $cle) ?></button>
                     <?php endif; endforeach; if (in_array('refusee', $presents, true)): ?>
-                        <button type="button" data-valeur="refusee"><?= e($libelles['refusee'] ?? 'refusée') ?></button>
+                        <button type="button" data-valeur="refusee"><?= e(STATUTS_TITRE['refusee']) ?></button>
                     <?php endif; ?>
                 </div>
                 <div class="tableau">

@@ -45,90 +45,79 @@ entete('Trouvez votre prochain emploi');
 ?>
 <body>
     <header class="barre">
-        <?php logo(); ?>
-        <nav aria-label="Navigation du site">
-            <a class="lien" href="#categories">Catégories</a>
-            <a class="lien" href="#offres">Offres</a>
-            <a class="lien" href="#fonctionnement">Fonctionnement</a>
-            <a class="lien" href="#entreprises">Entreprises</a>
-            <a class="bouton secondaire petit" href="login.php">Connexion</a>
-            <a class="bouton petit" href="register.php">S'inscrire</a>
-        </nav>
+        <div class="barre-in">
+            <?php logo(); ?>
+            <nav aria-label="Navigation du site">
+                <a class="lien" href="#categories">Catégories</a>
+                <a class="lien" href="#offres">Offres</a>
+                <a class="lien" href="#fonctionnement">Fonctionnement</a>
+                <a class="lien" href="#entreprises">Entreprises</a>
+                <a class="bouton secondaire petit" href="login.php">Connexion</a>
+                <a class="bouton petit" href="register.php">S'inscrire</a>
+            </nav>
+        </div>
     </header>
 
+    <div class="hero-band">
+        <div class="conteneur">
+            <section class="hero">
+                <div class="texte">
+                    <span class="surtitre"><i><?= ico('check') ?></i> Candidats et recruteurs, au même endroit</span>
+                    <h1>Votre avenir <em>professionnel</em> se dessine ici</h1>
+                    <p class="accroche">Trouvez l'offre qui vous correspond, postulez en quelques clics et suivez chaque étape de votre candidature. Recruteurs : publiez vos offres et choisissez vos talents.</p>
+
+                    <form class="recherche-hero" method="get" action="candidat/offres.php" role="search">
+                        <label class="champ"><?= ico('search') ?><span class="sr">Métier ou compétence</span>
+                            <input type="text" name="mot_cle" placeholder="Métier, compétence…" maxlength="100"></label>
+                        <label class="champ"><?= ico('pin') ?><span class="sr">Ville</span>
+                            <input type="text" name="localisation" placeholder="Ville" maxlength="100"></label>
+                        <button type="submit">Rechercher</button>
+                    </form>
+                    <div class="mots">
+                        <span>Contrats :</span>
+                        <a href="candidat/offres.php?type_contrat=CDI">CDI</a>
+                        <a href="candidat/offres.php?type_contrat=Stage">Stage</a>
+                        <a href="candidat/offres.php?type_contrat=Freelance">Freelance</a>
+                    </div>
+                </div>
+
+                <div class="apercu" aria-hidden="true">
+                    <div class="apercu-carte">
+                        <header><b>Offres récentes</b><span class="badge"><i></i><?= $nbOffres ?> ouverte<?= $nbOffres > 1 ? 's' : '' ?></span></header>
+                        <?php if ($offres): foreach (array_slice($offres, 0, 4) as $o): ?>
+                            <div class="apercu-ligne">
+                                <?= avatar($o['entreprise'], '', 'carre') ?>
+                                <div class="txt"><b><?= e($o['titre']) ?></b><small><?= e($o['entreprise']) ?> · <?= e($o['localisation']) ?></small></div>
+                                <?= badge_contrat($o['type_contrat']) ?>
+                            </div>
+                        <?php endforeach; else: ?>
+                            <div class="apercu-ligne"><div class="txt"><b>Les premières offres arrivent bientôt</b><small>Créez votre compte pour être prêt.</small></div></div>
+                        <?php endif; ?>
+                    </div>
+                    <div class="apercu-puce p1"><span class="pastille"><?= ico('building') ?></span><span><?= $nbEntreprises ?> entreprise<?= $nbEntreprises > 1 ? 's' : '' ?><small>validées par l'équipe</small></span></div>
+                    <div class="apercu-puce p2"><span class="pastille"><?= ico('check') ?></span><span>Suivi des candidatures<small>étape par étape</small></span></div>
+                </div>
+            </section>
+        </div>
+    </div>
+
     <div class="conteneur">
-        <section class="hero">
-            <div class="texte">
-                <span class="surtitre"><i><?= ico('sparkle') ?></i> La plateforme qui rapproche talents et entreprises</span>
-                <h1>Votre avenir <em>professionnel</em> se dessine ici</h1>
-                <p class="accroche">Parcourez les offres, postulez en quelques clics et suivez chaque étape de vos candidatures. Les recruteurs, eux, publient et sélectionnent les meilleurs profils.</p>
-
-                <form class="recherche-hero" method="get" action="candidat/offres.php" role="search">
-                    <label class="champ"><?= ico('search') ?><span class="sr">Métier ou compétence</span>
-                        <input type="text" name="mot_cle" placeholder="Métier, compétence…" maxlength="100"></label>
-                    <label class="champ"><?= ico('pin') ?><span class="sr">Ville</span>
-                        <input type="text" name="localisation" placeholder="Ville" maxlength="100"></label>
-                    <button type="submit">Rechercher</button>
-                </form>
-                <div class="mots">
-                    <span>Contrats :</span>
-                    <a href="candidat/offres.php?type_contrat=CDI">CDI</a>
-                    <a href="candidat/offres.php?type_contrat=Stage">Stage</a>
-                    <a href="candidat/offres.php?type_contrat=Freelance">Freelance</a>
-                </div>
-
-                <div class="hero-cta">
-                    <a class="bouton" href="register.php">Créer mon compte <?= ico('arrow') ?></a>
-                    <a class="bouton secondaire" href="login.php">J'ai déjà un compte</a>
-                </div>
-            </div>
-
-            <div class="scene" aria-hidden="true">
-                <div class="orbite o1"><i></i></div>
-                <div class="orbite o2"><i></i></div>
-                <div class="disque" data-prof="14"></div>
-                <img class="mascotte" src="assets/logo.svg" alt="" data-prof="26">
-
-                <div class="verre-flottant vf1" data-prof="-30">
-                    <span class="pastille"><?= ico('briefcase') ?></span>
-                    <span><?= $nbOffres ?> offre<?= $nbOffres > 1 ? 's' : '' ?><small>actuellement ouvertes</small></span>
-                </div>
-                <div class="verre-flottant vf2" data-prof="36">
-                    <span class="pastille"><?= ico('building') ?></span>
-                    <span><?= $nbEntreprises ?> entreprise<?= $nbEntreprises > 1 ? 's' : '' ?><small>validées</small></span>
-                </div>
-                <div class="verre-flottant vf3" data-prof="-22">
-                    <span class="pastille"><?= ico('check') ?></span>
-                    <span>Suivi en temps réel<small>de chaque candidature</small></span>
-                </div>
-                <?php if ($offres): ?>
-                <div class="verre-flottant vf4" data-prof="20">
-                    <b>Dernières offres</b>
-                    <?php foreach (array_slice($offres, 0, 3) as $o): ?>
-                        <div class="mini"><?= avatar($o['entreprise'], '', 'carre') ?><span><?= e($o['titre']) ?></span></div>
-                    <?php endforeach; ?>
-                </div>
-                <?php endif; ?>
-            </div>
-        </section>
-
         <section class="chiffres rev" aria-label="La plateforme en chiffres">
-            <div class="bloc"><strong data-count="<?= $nbOffres ?>">0</strong><span>Offres ouvertes</span></div>
-            <div class="bloc"><strong data-count="<?= $nbEntreprises ?>">0</strong><span>Entreprises partenaires</span></div>
-            <div class="bloc"><strong data-count="<?= $nbCandidats ?>">0</strong><span>Candidats inscrits</span></div>
-            <div class="bloc"><strong data-count="<?= $nbCategories ?>">0</strong><span>Catégories de métiers</span></div>
+            <div><strong data-count="<?= $nbOffres ?>">0</strong><span>Offres ouvertes</span></div>
+            <div><strong data-count="<?= $nbEntreprises ?>">0</strong><span>Entreprises partenaires</span></div>
+            <div><strong data-count="<?= $nbCandidats ?>">0</strong><span>Candidats inscrits</span></div>
+            <div><strong data-count="<?= $nbCategories ?>">0</strong><span>Catégories de métiers</span></div>
         </section>
 
         <?php if ($categories): ?>
         <section class="section" id="categories">
             <div class="section-tete rev">
-                <span class="surtitre"><i><?= ico('grid') ?></i> Explorer</span>
-                <h2>Des métiers pour chaque ambition</h2>
-                <p>Choisissez le domaine qui vous ressemble et découvrez les offres qui l'animent.</p>
+                <h2>Explorez par domaine</h2>
+                <p>Choisissez le secteur qui vous ressemble et découvrez les offres qui s'y trouvent.</p>
             </div>
             <div class="mosaique">
-                <?php foreach ($categories as $i => $c): ?>
-                    <a class="cat rev<?= $i === 0 ? ' large' : '' ?>" href="login.php">
+                <?php foreach ($categories as $c): ?>
+                    <a class="cat rev" href="login.php">
                         <span class="ico-cat"><?= ico(ico_categorie($c['libelle'])) ?></span>
                         <span><b><?= e($c['libelle']) ?></b><small><?= (int) $c['nb'] ?> offre<?= $c['nb'] > 1 ? 's' : '' ?></small></span>
                     </a>
@@ -138,11 +127,8 @@ entete('Trouvez votre prochain emploi');
         <?php endif; ?>
 
         <section class="section" id="offres">
-            <div class="section-titre rev">
-                <div>
-                    <h2>Offres récentes</h2>
-                    <p>Les dernières opportunités publiées par nos entreprises.</p>
-                </div>
+            <div class="section-titre rev" style="margin-top:0">
+                <div><h2>Offres récentes</h2><p>Les dernières opportunités publiées par nos entreprises.</p></div>
                 <a href="login.php">Voir toutes les offres <?= ico('arrow') ?></a>
             </div>
             <?php if (!$offres): ?>
@@ -178,7 +164,6 @@ entete('Trouvez votre prochain emploi');
 
         <section class="section" id="fonctionnement">
             <div class="section-tete rev">
-                <span class="surtitre"><i><?= ico('bolt') ?></i> Simple et rapide</span>
                 <h2>Comment ça marche ?</h2>
                 <p>Trois étapes suffisent pour passer de l'envie à l'entretien.</p>
             </div>
@@ -190,24 +175,46 @@ entete('Trouvez votre prochain emploi');
                 </div>
                 <div class="bloc etape rev">
                     <div class="ico-etape"><?= ico('send') ?></div>
-                    <h3>Postulez en un clic</h3>
+                    <h3>Postulez en quelques clics</h3>
                     <p>Recherchez par mot-clé, ville ou contrat, puis envoyez votre candidature avec votre lettre de motivation.</p>
                 </div>
                 <div class="bloc etape rev">
                     <div class="ico-etape"><?= ico('check') ?></div>
                     <h3>Suivez chaque étape</h3>
-                    <p>Examen, présélection, entretien : visualisez la progression de votre candidature en temps réel.</p>
+                    <p>Examen, présélection, entretien : visualisez la progression de votre candidature.</p>
+                </div>
+            </div>
+
+            <div class="duo-roles">
+                <div class="bloc role-panneau rev">
+                    <span class="etiquette">Pour les candidats</span>
+                    <h3>Trouvez le poste qui vous ressemble</h3>
+                    <ul>
+                        <li><?= ico('check') ?>Un profil professionnel avec CV et compétences</li>
+                        <li><?= ico('check') ?>Recherche et filtres par ville, contrat, entreprise, secteur</li>
+                        <li><?= ico('check') ?>Candidature avec lettre de motivation</li>
+                        <li><?= ico('check') ?>Suivi du statut jusqu'à l'entretien</li>
+                    </ul>
+                    <a class="bouton" href="register.php">Je cherche un emploi <?= ico('arrow') ?></a>
+                </div>
+                <div class="bloc role-panneau fonce rev">
+                    <span class="etiquette">Pour les recruteurs</span>
+                    <h3>Recrutez les bons profils</h3>
+                    <ul>
+                        <li><?= ico('check') ?>Publication et gestion de vos offres</li>
+                        <li><?= ico('check') ?>Consultation des candidatures et des CV</li>
+                        <li><?= ico('check') ?>Mise à jour des statuts et planification des entretiens</li>
+                        <li><?= ico('check') ?>Entreprise validée par l'administration</li>
+                    </ul>
+                    <a class="bouton" href="register.php">Je recrute <?= ico('arrow') ?></a>
                 </div>
             </div>
         </section>
 
         <?php if ($entreprises): ?>
         <section class="section" id="entreprises">
-            <div class="section-titre rev">
-                <div>
-                    <h2>Elles recrutent</h2>
-                    <p>Des entreprises validées par notre équipe d'administration.</p>
-                </div>
+            <div class="section-titre rev" style="margin-top:0">
+                <div><h2>Elles recrutent</h2><p>Des entreprises validées par notre équipe d'administration.</p></div>
             </div>
             <div class="grille etroite">
                 <?php foreach ($entreprises as $s): ?>

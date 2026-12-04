@@ -140,26 +140,5 @@
             });
         });
 
-        /* ---------- 7. Inclinaison 3D des cartes et parallaxe (souris uniquement) ---------- */
-        if (reduit || !window.matchMedia('(pointer: fine)').matches) return;
-        document.querySelectorAll('.cartes .carte, .grille .carte, .cat, .etape').forEach(function (el) {
-            el.addEventListener('mousemove', function (ev) {
-                var r = el.getBoundingClientRect();
-                var x = (ev.clientX - r.left) / r.width - .5, y = (ev.clientY - r.top) / r.height - .5;
-                el.style.transform = 'perspective(900px) rotateX(' + (-y * 5) + 'deg) rotateY(' + (x * 6) + 'deg) translateY(-5px)';
-            });
-            el.addEventListener('mouseleave', function () { el.style.transform = ''; });
-        });
-        var hero = document.querySelector('.hero');
-        if (hero) {
-            var formes = hero.querySelectorAll('[data-prof]');
-            hero.addEventListener('mousemove', function (ev) {
-                var x = ev.clientX / window.innerWidth - .5, y = ev.clientY / window.innerHeight - .5;
-                formes.forEach(function (f) {
-                    var k = parseFloat(f.getAttribute('data-prof'));
-                    f.style.translate = (x * k) + 'px ' + (y * k) + 'px';
-                });
-            });
-        }
     });
 })();

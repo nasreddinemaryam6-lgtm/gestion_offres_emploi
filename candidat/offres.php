@@ -81,7 +81,7 @@ entete('Offres d\'emploi');
         <form method="get" class="bloc recherche">
             <div class="recherche-grille">
                 <p class="champ-icone"><label for="mot_cle">Mot-clé</label><?= ico('search') ?>
-                <input type="text" id="mot_cle" name="mot_cle" value="<?= e($motCle) ?>" placeholder="Titre, description ou compétence"></p>
+                <input type="text" id="mot_cle" name="mot_cle" value="<?= e($motCle) ?>" placeholder="Titre, compétence…"></p>
 
                 <p class="champ-icone"><label for="localisation">Localisation</label><?= ico('pin') ?>
                 <input type="text" id="localisation" name="localisation" value="<?= e($localisation) ?>" placeholder="Ville"></p>
@@ -95,7 +95,7 @@ entete('Offres d\'emploi');
                 </select></p>
 
                 <p class="champ-icone"><label for="entreprise">Entreprise</label><?= ico('building') ?>
-                <input type="text" id="entreprise" name="entreprise" value="<?= e($entreprise) ?>" placeholder="Nom de l'entreprise"></p>
+                <input type="text" id="entreprise" name="entreprise" value="<?= e($entreprise) ?>" placeholder="Entreprise"></p>
 
                 <p><label for="secteur">Secteur d'activité</label>
                 <select id="secteur" name="secteur">
