@@ -66,7 +66,7 @@ entete('Postuler');
 <body>
     <?php include '../includes/nav.php'; ?>
     <main>
-        <h1>Postuler à une offre</h1>
+        <div class="banniere banniere-simple"><h1>Postuler à une offre</h1></div>
 
         <?php if (!$offre): ?>
             <p class="erreur">Cette offre n'est pas disponible.</p>
@@ -82,20 +82,27 @@ entete('Postuler');
 
         <?php else: ?>
             <div class="bloc">
-                <h2><?= e($offre['titre']) ?></h2>
-                <p class="discret"><?= e($offre['entreprise']) ?> · <?= e($offre['localisation']) ?> · <?= e($offre['type_contrat']) ?></p>
-                <p>CV joint : <strong><?= e(basename($profil['cv'])) ?></strong> (celui de votre profil)</p>
+                <div class="offre-entete">
+                    <?= avatar($offre['entreprise'], '', 'grand carre') ?>
+                    <div>
+                        <h2 style="margin:0"><?= e($offre['titre']) ?></h2>
+                        <p class="discret" style="margin:0"><?= e($offre['entreprise']) ?> · <?= e($offre['localisation']) ?> · <?= e($offre['type_contrat']) ?></p>
+                    </div>
+                </div>
+                <p class="entretien-note" style="margin:16px 0 0"><?= ico('file') ?> CV joint : <strong><?= e(basename($profil['cv'])) ?></strong> (celui de votre profil)</p>
             </div>
 
             <?php if ($erreur): ?><p class="erreur"><?= e($erreur) ?></p><?php endif; ?>
 
-            <form method="post" action="postuler.php?id=<?= (int)$offre['id_offre'] ?>">
+            <form class="bloc" method="post" action="postuler.php?id=<?= (int)$offre['id_offre'] ?>">
                 <input type="hidden" name="jeton" value="<?= e($_SESSION['jeton']) ?>">
                 <input type="hidden" name="id_offre" value="<?= (int)$offre['id_offre'] ?>">
                 <label for="lettre_motivation">Lettre de motivation</label>
                 <textarea id="lettre_motivation" name="lettre_motivation" rows="10" maxlength="5000" required><?= e($_POST['lettre_motivation'] ?? '') ?></textarea>
-                <button type="submit" class="bouton">Envoyer ma candidature</button>
-                <a class="bouton secondaire" href="<?= APP_BASE ?>accueil.php">Annuler</a>
+                <div class="actions" style="margin-top:10px">
+                    <button type="submit" class="bouton"><?= ico('send') ?> Envoyer ma candidature</button>
+                    <a class="bouton secondaire" href="<?= APP_BASE ?>accueil.php">Annuler</a>
+                </div>
             </form>
         <?php endif; ?>
     </main>

@@ -91,8 +91,13 @@ entete('Mes offres');
 <body>
     <?php include '../includes/nav.php'; ?>
     <main>
-        <div class="banniere">
-            <h1>Mes offres</h1>
+        <div class="banniere banniere-simple">
+            <div class="ligne-b">
+                <h1>Mes offres</h1>
+                <?php if ($entreprise !== false && $entrepriseValidee): ?>
+                    <a class="bouton" href="<?= e($urlFormulaire) ?>"><?= ico('plus') ?> Nouvelle offre</a>
+                <?php endif; ?>
+            </div>
         </div>
 
         <?php if ($offreSupprimee): ?>
@@ -110,14 +115,12 @@ entete('Mes offres');
                     Compléter le profil
                 </a>
             </div>
-        <?php elseif ($entrepriseValidee): ?>
-            <p><a class="bouton" href="<?= e($urlFormulaire) ?>">Nouvelle offre</a></p>
-        <?php else: ?>
-            <p class="bloc discret">En attente de validation</p>
+        <?php elseif (!$entrepriseValidee): ?>
+            <p class="bloc discret"><?= ico('clock') ?> En attente de validation</p>
         <?php endif; ?>
 
         <?php if ($entreprise !== false && !$offres): ?>
-            <p class="bloc discret">Tu n’as encore aucune offre.</p>
+            <?= vide('Aucune offre pour le moment', 'Tu n’as encore aucune offre.', $entrepriseValidee ? $urlFormulaire : null, 'Publier ma première offre') ?>
         <?php elseif ($offres): ?>
             <div class="tableau">
                 <table>
@@ -135,39 +138,45 @@ entete('Mes offres');
                         <?php foreach ($offres as $offre): ?>
                             <?php
                             $statut = 'Publiée';
+                            $classeStatut = 'ok';
 
                             if ((int) $offre['est_active'] !== 1) {
                                 $statut = 'Masquée';
+                                $classeStatut = 'neutre';
                             } elseif ((int) $offre['est_expiree'] === 1) {
                                 $statut = 'Expirée';
+                                $classeStatut = 'alerte';
                             } elseif (!$entrepriseValidee) {
                                 $statut = 'En attente de validation';
+                                $classeStatut = 'attente';
                             }
 
                             $idOffre = (int) $offre['id_offre'];
                             ?>
                             <tr>
-                                <td><?= e($offre['titre']) ?></td>
-                                <td><?= e($offre['type_contrat']) ?></td>
+                                <td><strong><?= e($offre['titre']) ?></strong></td>
+                                <td><?= badge_contrat($offre['type_contrat']) ?></td>
                                 <td><?= e($offre['localisation']) ?></td>
                                 <td><?= e($offre['date_limite']) ?></td>
-                                <td><span class="etiquette"><?= e($statut) ?></span></td>
+                                <td><span class="badge <?= $classeStatut ?>"><i></i><?= e($statut) ?></span></td>
                                 <td>
-                                    <a class="bouton secondaire"
+                                    <div class="actions">
+                                    <a class="bouton secondaire petit"
                                        href="<?= e($urlFormulaire . '?id=' . $idOffre) ?>">
-                                        Modifier
+                                        <?= ico('edit') ?> Modifier
                                     </a>
-                                    <a class="bouton secondaire"
+                                    <a class="bouton secondaire petit"
                                        href="<?= e(APP_BASE . 'entreprise/candidatures.php?id_offre=' . $idOffre) ?>">
-                                        Candidatures
+                                        <?= ico('users') ?> Candidatures
                                     </a>
                                     <form method="post" action="<?= e($urlOffres) ?>"
                                           onsubmit="return confirm('Supprimer cette offre ?');">
                                         <input type="hidden" name="jeton" value="<?= e($_SESSION['jeton']) ?>">
                                         <input type="hidden" name="action" value="supprimer">
                                         <input type="hidden" name="id_offre" value="<?= e((string) $idOffre) ?>">
-                                        <button class="bouton danger" type="submit">Supprimer</button>
+                                        <button class="bouton danger petit" type="submit"><?= ico('trash') ?> Supprimer</button>
                                     </form>
+                                    </div>
                                 </td>
                             </tr>
                         <?php endforeach; ?>

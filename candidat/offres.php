@@ -76,15 +76,15 @@ entete('Offres d\'emploi');
 <body>
     <?php include '../includes/nav.php'; ?>
     <main>
-        <h1>Offres d'emploi</h1>
+        <div class="banniere banniere-simple"><h1>Offres d'emploi</h1></div>
 
-        <div class="bloc">
-            <form method="get">
-                <p><label for="mot_cle">Mot-clé</label>
+        <form method="get" class="bloc recherche">
+            <div class="recherche-grille">
+                <p class="champ-icone"><label for="mot_cle">Mot-clé</label><?= ico('search') ?>
                 <input type="text" id="mot_cle" name="mot_cle" value="<?= e($motCle) ?>" placeholder="Titre, description ou compétence"></p>
 
-                <p><label for="localisation">Localisation</label>
-                <input type="text" id="localisation" name="localisation" value="<?= e($localisation) ?>"></p>
+                <p class="champ-icone"><label for="localisation">Localisation</label><?= ico('pin') ?>
+                <input type="text" id="localisation" name="localisation" value="<?= e($localisation) ?>" placeholder="Ville"></p>
 
                 <p><label for="type_contrat">Type de contrat</label>
                 <select id="type_contrat" name="type_contrat">
@@ -94,8 +94,8 @@ entete('Offres d\'emploi');
                     <?php endforeach; ?>
                 </select></p>
 
-                <p><label for="entreprise">Entreprise</label>
-                <input type="text" id="entreprise" name="entreprise" value="<?= e($entreprise) ?>"></p>
+                <p class="champ-icone"><label for="entreprise">Entreprise</label><?= ico('building') ?>
+                <input type="text" id="entreprise" name="entreprise" value="<?= e($entreprise) ?>" placeholder="Nom de l'entreprise"></p>
 
                 <p><label for="secteur">Secteur d'activité</label>
                 <select id="secteur" name="secteur">
@@ -104,26 +104,36 @@ entete('Offres d\'emploi');
                         <option value="<?= e($s) ?>" <?= $secteur === $s ? 'selected' : '' ?>><?= e($s) ?></option>
                     <?php endforeach; ?>
                 </select></p>
-
-                <button type="submit" class="bouton">Rechercher</button>
+            </div>
+            <div class="recherche-actions">
+                <button type="submit" class="bouton"><?= ico('search') ?> Rechercher</button>
                 <a href="offres.php" class="bouton secondaire">Réinitialiser</a>
-            </form>
-        </div>
+            </div>
+        </form>
 
-        <p class="discret"><?= count($offres) ?> offre(s) trouvée(s)</p>
+        <p class="resultat-info"><b><?= count($offres) ?></b> offre(s) trouvée(s)</p>
 
         <?php if (!$offres): ?>
-            <p class="discret">Aucune offre ne correspond à votre recherche.</p>
+            <?= vide('Aucune offre ne correspond', 'Essayez d\'autres mots-clés ou retirez certains filtres.', 'offres.php', 'Réinitialiser la recherche') ?>
         <?php else: ?>
-            <div class="cartes">
+            <div class="grille">
                 <?php foreach ($offres as $o): ?>
-                    <div class="carte">
-                        <h2><?= e($o['titre']) ?></h2>
-                        <p><?= e($o['entreprise']) ?></p>
-                        <p class="discret"><?= e($o['localisation']) ?> · Date limite : <?= e(date('d/m/Y', strtotime($o['date_limite']))) ?></p>
-                        <p><span class="etiquette"><?= e($o['type_contrat']) ?></span></p>
-                        <a href="offre.php?id=<?= (int) $o['id_offre'] ?>" class="bouton">Voir l'offre</a>
-                    </div>
+                    <article class="carte offre-carte">
+                        <div class="tete">
+                            <?= avatar($o['entreprise'], '', 'grand carre') ?>
+                            <div class="txt">
+                                <h2><a href="offre.php?id=<?= (int) $o['id_offre'] ?>"><?= e($o['titre']) ?></a></h2>
+                                <p class="societe"><?= e($o['entreprise']) ?></p>
+                            </div>
+                            <button type="button" class="fav" data-id="<?= (int) $o['id_offre'] ?>" data-titre="<?= e($o['titre']) ?>" data-societe="<?= e($o['entreprise']) ?>" data-url="<?= e(APP_BASE . 'candidat/offre.php?id=' . (int) $o['id_offre']) ?>"><?= ico('heart') ?></button>
+                        </div>
+                        <div class="meta">
+                            <span><?= ico('pin') ?><?= e($o['localisation']) ?></span>
+                            <span><?= ico('clock') ?>Date limite : <?= e(date('d/m/Y', strtotime($o['date_limite']))) ?></span>
+                            <?php if (!empty($o['secteur_activite'])): ?><span><?= ico('tag') ?><?= e($o['secteur_activite']) ?></span><?php endif; ?>
+                        </div>
+                        <div class="pied"><?= badge_contrat($o['type_contrat']) ?><span class="aller">Voir l'offre <?= ico('arrow') ?></span></div>
+                    </article>
                 <?php endforeach; ?>
             </div>
         <?php endif; ?>

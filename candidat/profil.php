@@ -154,7 +154,12 @@ entete('Profil candidat');
 <body>
     <?php include '../includes/nav.php'; ?>
     <main>
-        <h1>Profil candidat</h1>
+        <div class="banniere banniere-simple">
+            <div class="ligne-b">
+                <h1>Profil candidat</h1>
+                <span class="pastille-role"><?= ico('sparkle') ?> Un profil complet = plus de visibilité</span>
+            </div>
+        </div>
 
         <?php if ($succes): ?>
             <p class="succes">Profil enregistré.</p>
@@ -163,28 +168,41 @@ entete('Profil candidat');
             <p class="erreur"><?= e($erreur) ?></p>
         <?php endforeach; ?>
 
-        <div class="bloc">
-            <form method="post" enctype="multipart/form-data">
-                <input type="hidden" name="jeton" value="<?= e($_SESSION['jeton']) ?>">
+        <form method="post" enctype="multipart/form-data">
+            <input type="hidden" name="jeton" value="<?= e($_SESSION['jeton']) ?>">
 
-                <p><label for="nom">Nom</label>
-                <input type="text" id="nom" name="nom" value="<?= e($nom) ?>" required></p>
+            <div class="bloc">
+                <h2><?= ico('user') ?> Identité</h2>
+                <div class="profil-entete" style="margin-bottom:14px">
+                    <?php if ($photo): ?>
+                        <img class="profil-photo" src="<?= e(APP_BASE . $photo) ?>" alt="Ma photo">
+                    <?php else: ?>
+                        <?= avatar($prenom, $nom, 'grand') ?>
+                    <?php endif; ?>
+                    <div style="flex:1;min-width:220px">
+                        <label for="photo">Photo (jpg ou png, 2 Mo maximum)</label>
+                        <input type="file" id="photo" name="photo" accept=".jpg,.jpeg,.png">
+                    </div>
+                </div>
+                <div class="recherche-grille">
+                    <p><label for="nom">Nom</label>
+                    <input type="text" id="nom" name="nom" value="<?= e($nom) ?>" required></p>
+                    <p><label for="prenom">Prénom</label>
+                    <input type="text" id="prenom" name="prenom" value="<?= e($prenom) ?>" required></p>
+                </div>
+            </div>
 
-                <p><label for="prenom">Prénom</label>
-                <input type="text" id="prenom" name="prenom" value="<?= e($prenom) ?>" required></p>
-
-                <p><label for="photo">Photo (jpg ou png, 2 Mo maximum)</label>
-                <?php if ($photo): ?>
-                    <br><img src="<?= e(APP_BASE . $photo) ?>" alt="Ma photo" width="120"><br>
-                <?php endif; ?>
-                <input type="file" id="photo" name="photo" accept=".jpg,.jpeg,.png"></p>
-
-                <p><label for="cv">CV (PDF, 2 Mo maximum)</label>
+            <div class="bloc">
+                <h2><?= ico('file') ?> Mon CV</h2>
                 <?php if ($cv): ?>
-                    <br><a href="<?= e(APP_BASE . $cv) ?>" target="_blank">Voir mon CV actuel</a><br>
+                    <p class="champ-fichier-actuel"><a class="bouton secondaire petit" href="<?= e(APP_BASE . $cv) ?>" target="_blank"><?= ico('eye') ?> Voir mon CV actuel</a></p>
                 <?php endif; ?>
-                <input type="file" id="cv" name="cv" accept=".pdf"></p>
+                <label for="cv">CV (PDF, 2 Mo maximum)</label>
+                <input type="file" id="cv" name="cv" accept=".pdf">
+            </div>
 
+            <div class="bloc">
+                <h2><?= ico('bolt') ?> Parcours</h2>
                 <p><label for="competences">Compétences </label>
                 <textarea id="competences" name="competences" rows="3"><?= e($competences) ?></textarea></p>
 
@@ -194,9 +212,9 @@ entete('Profil candidat');
                 <p><label for="formation">Formation</label>
                 <textarea id="formation" name="formation" rows="5"><?= e($formation) ?></textarea></p>
 
-                <button type="submit" class="bouton">Enregistrer</button>
-            </form>
-        </div>
+                <button type="submit" class="bouton"><?= ico('check') ?> Enregistrer</button>
+            </div>
+        </form>
     </main>
 </body>
 </html>

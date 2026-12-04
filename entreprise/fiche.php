@@ -61,53 +61,52 @@ entete('Fiche entreprise');
     <?php include '../includes/nav.php'; ?>
     <main>
         <?php if ($entreprise === false): ?>
-            <h1>Entreprise introuvable</h1>
-            <p class="bloc">Vérifie le lien de la fiche.</p>
+            <?= vide('Entreprise introuvable', 'Vérifie le lien de la fiche.') ?>
         <?php else: ?>
             <div class="banniere">
-                <h1><?= e($entreprise['nom']) ?></h1>
+                <div class="profil-entete">
+                    <?php if (!empty($entreprise['logo'])): ?>
+                        <img class="logo-societe" src="<?= e(APP_BASE . $entreprise['logo']) ?>" alt="Logo de <?= e($entreprise['nom']) ?>">
+                    <?php else: ?>
+                        <?= avatar($entreprise['nom'], '', 'grand carre') ?>
+                    <?php endif; ?>
+                    <div>
+                        <h1 style="margin-bottom:4px"><?= e($entreprise['nom']) ?></h1>
+                        <?php if (!empty($entreprise['secteur_activite'])): ?>
+                            <p><?= e($entreprise['secteur_activite']) ?></p>
+                        <?php endif; ?>
+                    </div>
+                </div>
             </div>
 
             <div class="bloc">
-                <?php if (!empty($entreprise['logo'])): ?>
-                    <p>
-                        <img src="<?= e(APP_BASE . $entreprise['logo']) ?>"
-                             alt="Logo de <?= e($entreprise['nom']) ?>" width="100">
-                    </p>
-                <?php endif; ?>
-
-                <?php if (!empty($entreprise['secteur_activite'])): ?>
-                    <p>Secteur : <?= e($entreprise['secteur_activite']) ?></p>
-                <?php endif; ?>
-
-                <?php if (!empty($entreprise['adresse'])): ?>
-                    <p>Adresse : <?= e($entreprise['adresse']) ?></p>
-                <?php endif; ?>
-
-                <?php if (!empty($entreprise['description'])): ?>
-                    <p><?= nl2br(e($entreprise['description'])) ?></p>
-                <?php endif; ?>
-
+                <div class="liste-info">
+                    <?php if (!empty($entreprise['adresse'])): ?>
+                        <div><strong class="lbl">Adresse</strong><span class="val"><?= ico('pin') ?> <?= e($entreprise['adresse']) ?></span></div>
+                    <?php endif; ?>
+                    <?php if (!empty($entreprise['description'])): ?>
+                        <div><strong class="lbl">À propos</strong><span class="val texte-riche"><?= nl2br(e($entreprise['description'])) ?></span></div>
+                    <?php endif; ?>
+                </div>
                 <?php if ($siteWeb !== ''): ?>
-                    <p><a href="<?= e($siteWeb) ?>">Visiter le site web</a></p>
+                    <p style="margin:16px 0 0"><a class="bouton secondaire" href="<?= e($siteWeb) ?>"><?= ico('link') ?> Visiter le site web</a></p>
                 <?php endif; ?>
             </div>
 
-            <h2>Offres publiées</h2>
+            <div class="section-titre"><h2>Offres publiées</h2></div>
 
             <?php if (!$offres): ?>
-                <p class="bloc discret">Aucune offre publiée actuellement.</p>
+                <?= vide('Aucune offre publiée', 'Cette entreprise n\'a pas d\'offre ouverte actuellement.') ?>
             <?php else: ?>
-                <div class="cartes">
+                <div class="grille">
                     <?php foreach ($offres as $offre): ?>
-                        <article class="carte">
-                            <h3><?= e($offre['titre']) ?></h3>
-                            <p><?= e($offre['type_contrat']) ?> · <?= e($offre['localisation']) ?></p>
-                            <p>Date limite : <?= e($offre['date_limite']) ?></p>
-                            <a class="bouton"
-                               href="<?= e(APP_BASE . 'candidat/offre.php?id=' . $offre['id_offre']) ?>">
-                                Voir l’offre
-                            </a>
+                        <article class="carte offre-carte">
+                            <div class="tete"><div class="txt"><h3><a href="<?= e(APP_BASE . 'candidat/offre.php?id=' . $offre['id_offre']) ?>"><?= e($offre['titre']) ?></a></h3></div></div>
+                            <div class="meta">
+                                <span><?= ico('pin') ?><?= e($offre['localisation']) ?></span>
+                                <span><?= ico('clock') ?>Date limite : <?= e($offre['date_limite']) ?></span>
+                            </div>
+                            <div class="pied"><?= badge_contrat($offre['type_contrat']) ?><span class="aller">Voir l’offre <?= ico('arrow') ?></span></div>
                         </article>
                     <?php endforeach; ?>
                 </div>

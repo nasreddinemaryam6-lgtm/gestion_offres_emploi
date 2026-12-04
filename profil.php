@@ -59,17 +59,32 @@ entete('Mon profil');
 <body>
     <?php include 'includes/nav.php'; ?>
     <main>
-        <h1>Mon profil</h1>
+        <div class="banniere banniere-simple">
+            <div class="profil-entete">
+                <?= avatar($user['prenom'], $user['nom'], 'grand') ?>
+                <h1><?= e($user['prenom'] . ' ' . $user['nom']) ?></h1>
+            </div>
+        </div>
         <?php foreach ($erreurs as $erreur): ?><p class="erreur"><?= e($erreur) ?></p><?php endforeach; ?>
         <?php if ($succes): ?><p class="succes">Profil mis à jour.</p><?php endif; ?>
-        <form method="post" class="bloc">
-            <input type="text" name="nom" placeholder="Nom" value="<?= e($user['nom']) ?>" required>
-            <input type="text" name="prenom" placeholder="Prénom" value="<?= e($user['prenom']) ?>" required>
-            <input type="email" name="email" placeholder="E-mail" value="<?= e($user['email']) ?>" required>
-            <input type="tel" name="telephone" placeholder="Téléphone" value="<?= e($user['telephone']) ?>">
-            <input type="password" name="ancien" placeholder="Ancien mot de passe (si changement)">
-            <input type="password" name="nouveau" placeholder="Nouveau mot de passe (facultatif)">
-            <button type="submit">Enregistrer</button>
+        <form method="post">
+            <div class="bloc">
+                <h2><?= ico('user') ?> Informations personnelles</h2>
+                <div class="recherche-grille" style="gap:0 16px">
+                    <input type="text" name="nom" placeholder="Nom" value="<?= e($user['nom']) ?>" required>
+                    <input type="text" name="prenom" placeholder="Prénom" value="<?= e($user['prenom']) ?>" required>
+                    <input type="email" name="email" placeholder="E-mail" value="<?= e($user['email']) ?>" required>
+                    <input type="tel" name="telephone" placeholder="Téléphone" value="<?= e($user['telephone']) ?>">
+                </div>
+            </div>
+            <div class="bloc">
+                <h2><?= ico('lock') ?> Mot de passe</h2>
+                <div class="recherche-grille" style="gap:0 16px">
+                    <input type="password" name="ancien" placeholder="Ancien mot de passe (si changement)">
+                    <input type="password" name="nouveau" placeholder="Nouveau mot de passe (facultatif)">
+                </div>
+                <button type="submit"><?= ico('check') ?> Enregistrer</button>
+            </div>
         </form>
     </main>
 </body>

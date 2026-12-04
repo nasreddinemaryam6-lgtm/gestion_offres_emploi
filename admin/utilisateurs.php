@@ -38,36 +38,42 @@ entete('Utilisateurs');
 <body>
     <?php include '../includes/nav.php'; ?>
     <main>
-        <h1>Gestion des utilisateurs</h1>
+        <div class="banniere banniere-simple"><h1>Gestion des utilisateurs</h1></div>
         <?php if ($message): ?><p class="succes"><?= e($message) ?></p><?php endif; ?>
 
-        <form method="get" class="bloc ligne">
-            <input type="text" name="q" placeholder="Nom, prénom ou e-mail" value="<?= e($recherche) ?>">
-            <button type="submit">Rechercher</button>
+        <form method="get" class="bloc filtres-barre">
+            <div class="champ-icone"><?= ico('search') ?>
+                <input type="text" name="q" placeholder="Nom, prénom ou e-mail" value="<?= e($recherche) ?>" aria-label="Rechercher"></div>
+            <button type="submit"><?= ico('search') ?> Rechercher</button>
         </form>
 
+        <p class="resultat-info"><b><?= count($utilisateurs) ?></b> utilisateur(s)</p>
+
+        <?php if (!$utilisateurs): ?>
+            <?= vide('Aucun utilisateur trouvé', 'Essayez une autre recherche.', 'utilisateurs.php', 'Réinitialiser') ?>
+        <?php else: ?>
         <div class="tableau">
             <table>
-                <tr><th>Nom</th><th>Prénom</th><th>E-mail</th><th>Rôle</th><th>Action</th></tr>
+                <tr><th>Utilisateur</th><th>E-mail</th><th>Rôle</th><th>Action</th></tr>
                 <?php foreach ($utilisateurs as $u): ?>
                 <tr>
-                    <td><?= e($u['nom']) ?></td>
-                    <td><?= e($u['prenom']) ?></td>
+                    <td><div class="cellule-user"><?= avatar($u['prenom'], $u['nom']) ?><span><?= e($u['prenom']) ?> <?= e($u['nom']) ?></span></div></td>
                     <td><?= e($u['email']) ?></td>
-                    <td><span class="etiquette"><?= e($u['role']) ?></span></td>
+                    <td><span class="badge role-<?= e($u['role']) ?>"><?= e(['admin' => 'Administrateur', 'candidat' => 'Candidat', 'entreprise' => 'Entreprise'][$u['role']] ?? $u['role']) ?></span></td>
                     <td>
                         <?php if ((int) $u['id_utilisateur'] !== (int) $_SESSION['id']): ?>
                         <form method="post" onsubmit="return confirm('Supprimer ce compte ?');">
                             <input type="hidden" name="jeton" value="<?= e($_SESSION['jeton']) ?>">
                             <input type="hidden" name="id" value="<?= (int) $u['id_utilisateur'] ?>">
-                            <button type="submit" class="danger">Supprimer</button>
+                            <button type="submit" class="danger petit"><?= ico('trash') ?> Supprimer</button>
                         </form>
-                        <?php endif; ?>
+                        <?php else: ?><span class="discret">Vous</span><?php endif; ?>
                     </td>
                 </tr>
                 <?php endforeach; ?>
             </table>
         </div>
+        <?php endif; ?>
     </main>
 </body>
 </html>

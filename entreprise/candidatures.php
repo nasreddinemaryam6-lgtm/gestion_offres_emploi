@@ -124,14 +124,14 @@ entete('Candidatures reçues');
 <body>
     <?php include '../includes/nav.php'; ?>
     <main>
-        <h1>Candidatures reçues</h1>
+        <div class="banniere banniere-simple"><h1>Candidatures reçues</h1></div>
 
         <?php if (!$entreprise): ?>
             <p class="erreur">Aucune entreprise n'est associée à votre compte.</p>
 
         <?php elseif ($voir): ?>
             <!-- ========== VUE DÉTAIL ========== -->
-            <p><a href="candidatures.php<?= $id_offre ? '?id_offre=' . $id_offre : '' ?>">&larr; Retour à la liste</a></p>
+            <a class="retour-lien" href="candidatures.php<?= $id_offre ? '?id_offre=' . $id_offre : '' ?>"><?= ico('back') ?> Retour à la liste</a>
 
             <?php if (!$detail): ?>
                 <p class="erreur">Candidature introuvable.</p>
@@ -140,49 +140,60 @@ entete('Candidatures reçues');
                 <?php if ($erreur): ?><p class="erreur"><?= e($erreur) ?></p><?php endif; ?>
 
                 <div class="bloc">
-                    <h2><?= e($detail['prenom'] . ' ' . $detail['nom']) ?></h2>
-                    <p class="discret">Candidature pour : <?= e($detail['titre']) ?> · reçue le <?= e(date('d/m/Y', strtotime($detail['date_candidature']))) ?></p>
-                    <p>Statut actuel : <span class="etiquette"><?= e($libelles[$detail['statut']] ?? $detail['statut']) ?></span>
-                        <?php if ($detail['statut'] === 'entretien_planifie' && $detail['date_entretien']): ?>
-                            · entretien le <?= e(date('d/m/Y à H:i', strtotime($detail['date_entretien']))) ?>
-                        <?php endif; ?>
-                    </p>
+                    <div class="offre-entete">
+                        <?= avatar($detail['prenom'], $detail['nom'], 'grand') ?>
+                        <div style="flex:1;min-width:200px">
+                            <h2 style="margin:0"><?= e($detail['prenom'] . ' ' . $detail['nom']) ?></h2>
+                            <p class="discret" style="margin:0">Candidature pour : <?= e($detail['titre']) ?> · reçue le <?= e(date('d/m/Y', strtotime($detail['date_candidature']))) ?></p>
+                        </div>
+                        <?= badge_statut($detail['statut'], $libelles[$detail['statut']] ?? $detail['statut']) ?>
+                    </div>
+                    <div style="margin-top:24px"><?= suivi($detail['statut'], $detail['date_entretien']) ?></div>
+                    <?php if ($detail['statut'] === 'entretien_planifie' && $detail['date_entretien']): ?>
+                        <p class="entretien-note" style="margin:18px 0 0"><?= ico('calendar') ?> Entretien le <?= e(date('d/m/Y à H:i', strtotime($detail['date_entretien']))) ?></p>
+                    <?php endif; ?>
                 </div>
 
-                <div class="bloc">
-                    <h2>Profil du candidat</h2>
-                    <p><strong>E-mail :</strong> <?= e($detail['email']) ?></p>
-                    <p><strong>Téléphone :</strong> <?= e($detail['telephone'] ?: 'Non renseigné') ?></p>
-                    <p><strong>Compétences :</strong><br><?= nl2br(e($detail['competences'] ?: 'Non renseignées')) ?></p>
-                    <p><strong>Expérience :</strong><br><?= nl2br(e($detail['experience'] ?: 'Non renseignée')) ?></p>
-                    <p><strong>Formation :</strong><br><?= nl2br(e($detail['formation'] ?: 'Non renseignée')) ?></p>
-                    <p><a class="bouton secondaire" href="<?= APP_BASE . e($detail['cv']) ?>" target="_blank" rel="noopener">Ouvrir le CV</a></p>
-                </div>
+                <div class="deux">
+                    <div>
+                        <div class="bloc">
+                            <h2><?= ico('user') ?> Profil du candidat</h2>
+                            <div class="liste-info">
+                                <div><strong class="lbl">E-mail</strong><span class="val"><?= e($detail['email']) ?></span></div>
+                                <div><strong class="lbl">Téléphone</strong><span class="val"><?= e($detail['telephone'] ?: 'Non renseigné') ?></span></div>
+                                <div><strong class="lbl">Compétences</strong><span class="val"><?= nl2br(e($detail['competences'] ?: 'Non renseignées')) ?></span></div>
+                                <div><strong class="lbl">Expérience</strong><span class="val"><?= nl2br(e($detail['experience'] ?: 'Non renseignée')) ?></span></div>
+                                <div><strong class="lbl">Formation</strong><span class="val"><?= nl2br(e($detail['formation'] ?: 'Non renseignée')) ?></span></div>
+                            </div>
+                            <p style="margin:18px 0 0"><a class="bouton secondaire" href="<?= APP_BASE . e($detail['cv']) ?>" target="_blank" rel="noopener"><?= ico('file') ?> Ouvrir le CV</a></p>
+                        </div>
 
-                <div class="bloc">
-                    <h2>Lettre de motivation</h2>
-                    <p><?= nl2br(e($detail['lettre_motivation'])) ?></p>
-                </div>
+                        <div class="bloc">
+                            <h2><?= ico('mail') ?> Lettre de motivation</h2>
+                            <p class="texte-riche"><?= nl2br(e($detail['lettre_motivation'])) ?></p>
+                        </div>
+                    </div>
 
-                <div class="bloc">
-                    <h2>Changer le statut</h2>
-                    <form method="post" action="candidatures.php?voir=<?= (int)$detail['id_candidature'] . $suffixe ?>">
-                        <input type="hidden" name="jeton" value="<?= e($_SESSION['jeton']) ?>">
-                        <input type="hidden" name="id_candidature" value="<?= (int)$detail['id_candidature'] ?>">
+                    <div class="bloc bloc-statut lateral-sticky">
+                        <h2><?= ico('check') ?> Changer le statut</h2>
+                        <form method="post" action="candidatures.php?voir=<?= (int)$detail['id_candidature'] . $suffixe ?>">
+                            <input type="hidden" name="jeton" value="<?= e($_SESSION['jeton']) ?>">
+                            <input type="hidden" name="id_candidature" value="<?= (int)$detail['id_candidature'] ?>">
 
-                        <label for="statut">Nouveau statut</label>
-                        <select id="statut" name="statut">
-                            <?php foreach ($libelles as $cle => $libelle): ?>
-                                <option value="<?= e($cle) ?>" <?= $cle === $detail['statut'] ? 'selected' : '' ?>><?= e($libelle) ?></option>
-                            <?php endforeach; ?>
-                        </select>
+                            <label for="statut">Nouveau statut</label>
+                            <select id="statut" name="statut">
+                                <?php foreach ($libelles as $cle => $libelle): ?>
+                                    <option value="<?= e($cle) ?>" <?= $cle === $detail['statut'] ? 'selected' : '' ?>><?= e($libelle) ?></option>
+                                <?php endforeach; ?>
+                            </select>
 
-                        <label for="date_entretien">Date et heure de l'entretien (obligatoire si « entretien planifié »)</label>
-                        <input type="datetime-local" id="date_entretien" name="date_entretien"
-                               value="<?= $detail['date_entretien'] ? e(date('Y-m-d\TH:i', strtotime($detail['date_entretien']))) : '' ?>">
+                            <label for="date_entretien">Date et heure de l'entretien (obligatoire si « entretien planifié »)</label>
+                            <input type="datetime-local" id="date_entretien" name="date_entretien"
+                                   value="<?= $detail['date_entretien'] ? e(date('Y-m-d\TH:i', strtotime($detail['date_entretien']))) : '' ?>">
 
-                        <button type="submit" class="bouton">Enregistrer</button>
-                    </form>
+                            <button type="submit" class="bouton" style="margin-top:10px"><?= ico('check') ?> Enregistrer</button>
+                        </form>
+                    </div>
                 </div>
             <?php endif; ?>
 
@@ -191,15 +202,24 @@ entete('Candidatures reçues');
             <?php if ($erreur): ?><p class="erreur"><?= e($erreur) ?></p><?php endif; ?>
 
             <?php if ($offreFiltre): ?>
-                <p class="discret">Offre : <strong><?= e($offreFiltre['titre']) ?></strong>
+                <p class="bloc discret" style="padding:14px 20px"><?= ico('briefcase') ?> Offre : <strong><?= e($offreFiltre['titre']) ?></strong>
                     · <a href="candidatures.php">Voir toutes les candidatures</a></p>
             <?php endif; ?>
 
             <?php if (!$candidatures && !$erreur): ?>
-                <div class="bloc"><p>Aucune candidature reçue pour le moment.</p></div>
+                <?= vide('Aucune candidature reçue', 'Les candidatures apparaîtront ici dès que des candidats postuleront à vos offres.') ?>
             <?php elseif ($candidatures): ?>
+                <?php $presents = array_unique(array_column($candidatures, 'statut')); ?>
+                <div class="puces-filtre" data-cible="#tableau-cand">
+                    <button type="button" class="actif" data-valeur="">Toutes (<?= count($candidatures) ?>)</button>
+                    <?php foreach (STATUTS_ORDRE as $cle): if (in_array($cle, $presents, true)): ?>
+                        <button type="button" data-valeur="<?= e($cle) ?>"><?= e($libelles[$cle] ?? $cle) ?></button>
+                    <?php endif; endforeach; if (in_array('refusee', $presents, true)): ?>
+                        <button type="button" data-valeur="refusee"><?= e($libelles['refusee'] ?? 'refusée') ?></button>
+                    <?php endif; ?>
+                </div>
                 <div class="tableau">
-                    <table>
+                    <table id="tableau-cand">
                         <thead>
                             <tr>
                                 <th>Candidat</th>
@@ -212,11 +232,11 @@ entete('Candidatures reçues');
                         </thead>
                         <tbody>
                             <?php foreach ($candidatures as $c): ?>
-                                <tr>
-                                    <td><?= e($c['prenom'] . ' ' . $c['nom']) ?></td>
+                                <tr data-ligne data-statut="<?= e($c['statut']) ?>">
+                                    <td><div class="cellule-user"><?= avatar($c['prenom'], $c['nom']) ?><?= e($c['prenom'] . ' ' . $c['nom']) ?></div></td>
                                     <td><?= e($c['titre']) ?></td>
                                     <td><?= e(date('d/m/Y', strtotime($c['date_candidature']))) ?></td>
-                                    <td><span class="etiquette"><?= e($libelles[$c['statut']] ?? $c['statut']) ?></span></td>
+                                    <td><?= badge_statut($c['statut'], $libelles[$c['statut']] ?? $c['statut']) ?></td>
                                     <td>
                                         <?php if ($c['statut'] === 'entretien_planifie' && $c['date_entretien']): ?>
                                             <?= e(date('d/m/Y à H:i', strtotime($c['date_entretien']))) ?>
@@ -224,7 +244,7 @@ entete('Candidatures reçues');
                                             <span class="discret">-</span>
                                         <?php endif; ?>
                                     </td>
-                                    <td><a class="bouton secondaire" href="candidatures.php?voir=<?= (int)$c['id_candidature'] . $suffixe ?>">Voir</a></td>
+                                    <td><a class="bouton secondaire petit" href="candidatures.php?voir=<?= (int)$c['id_candidature'] . $suffixe ?>"><?= ico('eye') ?> Voir</a></td>
                                 </tr>
                             <?php endforeach; ?>
                         </tbody>
