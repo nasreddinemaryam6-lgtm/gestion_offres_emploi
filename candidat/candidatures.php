@@ -33,48 +33,31 @@ entete('Mes candidatures');
 <body>
     <?php include '../includes/nav.php'; ?>
     <main>
-        <h1>Mes candidatures</h1>
+        <div class="banniere banniere-simple"><h1>Mes candidatures</h1></div>
 
         <?php if (isset($_GET['ok'])): ?>
             <p class="succes">Votre candidature a bien été envoyée.</p>
         <?php endif; ?>
 
         <?php if (!$candidatures): ?>
-            <div class="bloc">
-                <p>Vous n'avez pas encore postulé à une offre.</p>
-                <a class="bouton" href="<?= APP_BASE ?>accueil.php">Voir les offres</a>
-            </div>
+            <?= vide('Vous n\'avez pas encore postulé', 'Parcourez les offres et envoyez votre première candidature : vous pourrez ensuite suivre chaque étape ici.', APP_BASE . 'accueil.php', 'Voir les offres') ?>
         <?php else: ?>
-            <div class="tableau">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Offre</th>
-                            <th>Entreprise</th>
-                            <th>Date</th>
-                            <th>Statut</th>
-                            <th>Entretien</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <?php foreach ($candidatures as $c): ?>
-                            <tr>
-                                <td><?= e($c['titre']) ?></td>
-                                <td><?= e($c['entreprise']) ?></td>
-                                <td><?= e(date('d/m/Y', strtotime($c['date_candidature']))) ?></td>
-                                <td><span class="etiquette"><?= e($libelles[$c['statut']] ?? $c['statut']) ?></span></td>
-                                <td>
-                                    <?php if ($c['statut'] === 'entretien_planifie' && $c['date_entretien']): ?>
-                                        <?= e(date('d/m/Y à H:i', strtotime($c['date_entretien']))) ?>
-                                    <?php else: ?>
-                                        <span class="discret">-</span>
-                                    <?php endif; ?>
-                                </td>
-                            </tr>
-                        <?php endforeach; ?>
-                    </tbody>
-                </table>
-            </div>
+            <?php foreach ($candidatures as $c): ?>
+                <article class="bloc candidature">
+                    <div class="candidature-tete">
+                        <?= avatar($c['entreprise'], '', 'grand carre') ?>
+                        <div class="infos">
+                            <h3><a href="offre.php?id=<?= (int) $c['id_offre'] ?>" style="color:inherit"><?= e($c['titre']) ?></a></h3>
+                            <p><?= e($c['entreprise']) ?> · postulé le <?= e(date('d/m/Y', strtotime($c['date_candidature']))) ?></p>
+                        </div>
+                        <?php if ($c['statut'] === 'entretien_planifie' && $c['date_entretien']): ?>
+                            <span class="entretien-note"><?= ico('calendar') ?> Entretien le <?= e(date('d/m/Y à H:i', strtotime($c['date_entretien']))) ?></span>
+                        <?php endif; ?>
+                        <?= badge_statut($c['statut'], $libelles[$c['statut']] ?? $c['statut']) ?>
+                    </div>
+                    <?= suivi($c['statut'], $c['date_entretien']) ?>
+                </article>
+            <?php endforeach; ?>
         <?php endif; ?>
     </main>
 </body>

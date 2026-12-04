@@ -157,9 +157,7 @@ entete('Profil entreprise');
 <body>
     <?php include '../includes/nav.php'; ?>
     <main>
-        <div class="banniere">
-            <h1>Profil entreprise</h1>
-        </div>
+        <div class="banniere banniere-simple"><h1>Profil entreprise</h1></div>
 
         <?php if ($profilEnregistre): ?>
             <p class="succes" role="status">Profil enregistré.</p>
@@ -176,15 +174,16 @@ entete('Profil entreprise');
         <form class="bloc" method="post" enctype="multipart/form-data">
             <input type="hidden" name="jeton" value="<?= e($_SESSION['jeton']) ?>">
 
-            <div class="ligne">
-                <label for="nom">Nom de l’entreprise</label>
-                <input type="text" id="nom" name="nom" value="<?= e($champs['nom']) ?>" required>
-            </div>
-
-            <div class="ligne">
-                <label for="secteur_activite">Secteur d’activité</label>
-                <input type="text" id="secteur_activite" name="secteur_activite"
-                       value="<?= e($champs['secteur_activite']) ?>">
+            <div class="recherche-grille" style="margin-bottom:14px">
+                <div class="ligne" style="flex-direction:column;align-items:stretch;gap:0">
+                    <label for="nom">Nom de l’entreprise</label>
+                    <input type="text" id="nom" name="nom" value="<?= e($champs['nom']) ?>" required>
+                </div>
+                <div class="ligne" style="flex-direction:column;align-items:stretch;gap:0">
+                    <label for="secteur_activite">Secteur d’activité</label>
+                    <input type="text" id="secteur_activite" name="secteur_activite"
+                           value="<?= e($champs['secteur_activite']) ?>">
+                </div>
             </div>
 
             <div class="ligne">
@@ -192,20 +191,22 @@ entete('Profil entreprise');
                 <textarea id="description" name="description" rows="5"><?= e($champs['description']) ?></textarea>
             </div>
 
-            <div class="ligne">
-                <label for="adresse">Adresse</label>
-                <input type="text" id="adresse" name="adresse" value="<?= e($champs['adresse']) ?>">
-            </div>
-
-            <div class="ligne">
-                <label for="site_web">Site web</label>
-                <input type="url" id="site_web" name="site_web" value="<?= e($champs['site_web']) ?>"
-                       placeholder="https://exemple.com">
+            <div class="recherche-grille" style="margin-bottom:14px">
+                <div class="ligne" style="flex-direction:column;align-items:stretch;gap:0">
+                    <label for="adresse">Adresse</label>
+                    <input type="text" id="adresse" name="adresse" value="<?= e($champs['adresse']) ?>">
+                </div>
+                <div class="ligne" style="flex-direction:column;align-items:stretch;gap:0">
+                    <label for="site_web">Site web</label>
+                    <input type="url" id="site_web" name="site_web" value="<?= e($champs['site_web']) ?>"
+                           placeholder="https://exemple.com">
+                </div>
             </div>
 
             <div class="ligne">
                 <?php if ($logoActuel !== ''): ?>
-                    <p>
+                    <p class="champ-fichier-actuel">
+                        <img class="logo-societe" src="<?= e(APP_BASE . $logoActuel) ?>" alt="Logo actuel" style="width:64px;height:64px;border-radius:18px">
                         <a href="<?= e(APP_BASE . $logoActuel) ?>">Voir le logo actuel</a>
                     </p>
                 <?php endif; ?>
@@ -213,7 +214,7 @@ entete('Profil entreprise');
                 <input type="file" id="logo" name="logo" accept="image/jpeg,image/png">
             </div>
 
-            <button class="bouton" type="submit">Enregistrer le profil</button>
+            <button class="bouton" type="submit"><?= ico('check') ?> Enregistrer le profil</button>
         </form>
     </main>
 </body>

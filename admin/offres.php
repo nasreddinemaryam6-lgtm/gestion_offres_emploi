@@ -37,28 +37,37 @@ entete('Offres');
 <body>
     <?php include '../includes/nav.php'; ?>
     <main>
-        <h1>Supervision des offres</h1>
-        <?php if (!$offres): ?><p class="bloc discret">Aucune offre publiée.</p><?php endif; ?>
+        <div class="banniere banniere-simple"><h1>Supervision des offres</h1></div>
+        <?php if (!$offres): ?>
+            <?= vide('Aucune offre publiée', 'Les offres des entreprises apparaîtront ici.') ?>
+        <?php endif; ?>
 
+        <div class="cartes-admin">
         <?php foreach ($offres as $o): ?>
         <form method="post" class="bloc">
-            <h2><?= e($o['titre']) ?></h2>
-            <p><?= e($o['entreprise']) ?> · <?= e($o['localisation']) ?></p>
-            <p>
-                <span class="etiquette"><?= e($o['type_contrat']) ?></span>
+            <div class="offre-entete" style="gap:14px">
+                <?= avatar($o['entreprise'], '', 'grand carre') ?>
+                <div style="min-width:0"><h2 style="margin:0"><?= e($o['titre']) ?></h2>
+                <p class="discret" style="margin:0"><?= e($o['entreprise']) ?> · <?= e($o['localisation']) ?></p></div>
+            </div>
+            <div class="badges">
+                <?= badge_contrat($o['type_contrat']) ?>
                 <span class="etiquette"><?= e($o['categorie']) ?></span>
-                <span class="etiquette"><?= $o['est_active'] ? 'Visible' : 'Masquée' ?></span>
-            </p>
-            <p class="discret">Date limite : <?= e($o['date_limite']) ?></p>
+                <span class="badge <?= $o['est_active'] ? 'ok' : 'neutre' ?>"><i></i><?= $o['est_active'] ? 'Visible' : 'Masquée' ?></span>
+            </div>
+            <p class="discret" style="margin:0"><?= ico('clock') ?> Date limite : <?= e($o['date_limite']) ?></p>
             <input type="hidden" name="jeton" value="<?= e($_SESSION['jeton']) ?>">
             <input type="hidden" name="id" value="<?= (int) $o['id_offre'] ?>">
-            <button type="submit" name="action" value="basculer" class="secondaire">
-                <?= $o['est_active'] ? 'Masquer' : 'Réactiver' ?>
-            </button>
-            <button type="submit" name="action" value="supprimer" class="danger"
-                    onclick="return confirm('Supprimer cette offre ?');">Supprimer</button>
+            <div class="actions">
+                <button type="submit" name="action" value="basculer" class="secondaire petit">
+                    <?= ico($o['est_active'] ? 'eye' : 'check') ?> <?= $o['est_active'] ? 'Masquer' : 'Réactiver' ?>
+                </button>
+                <button type="submit" name="action" value="supprimer" class="danger petit"
+                        onclick="return confirm('Supprimer cette offre ?');"><?= ico('trash') ?> Supprimer</button>
+            </div>
         </form>
         <?php endforeach; ?>
+        </div>
     </main>
 </body>
 </html>

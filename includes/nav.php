@@ -1,35 +1,44 @@
 <?php
 require_once __DIR__ . '/app.php';
 
-function lien($chemin, $texte) {
-    $actif = $_SERVER['SCRIPT_NAME'] === APP_BASE . $chemin ? ' class="actif"' : '';
-    echo '<a' . $actif . ' href="' . APP_BASE . $chemin . '">' . e($texte) . '</a>';
+function lien($chemin, $texte, $icone = 'grid') {
+    $actif = $_SERVER['SCRIPT_NAME'] === APP_BASE . $chemin ? ' class="actif" aria-current="page"' : '';
+    echo '<a' . $actif . ' href="' . APP_BASE . $chemin . '">' . ico($icone) . '<span>' . e($texte) . '</span></a>';
 }
+
+$role = $_SESSION['role'] ?? '';
+$roleLibelle = ['admin' => 'Administrateur', 'candidat' => 'Candidat', 'entreprise' => 'Recruteur'][$role] ?? '';
 ?>
-<nav class="menu">
+<nav class="menu" aria-label="Navigation principale">
     <?php logo(); ?>
+    <div class="menu-role"><?= e($roleLibelle) ?></div>
+    <div class="menu-liens">
     <?php
-    $role = $_SESSION['role'] ?? '';
     if ($role === 'admin') {
-        lien('admin/index.php', 'Tableau de bord');
-        lien('admin/utilisateurs.php', 'Utilisateurs');
-        lien('admin/entreprises.php', 'Entreprises');
-        lien('admin/offres.php', 'Offres');
-        lien('admin/categories.php', 'Catégories');
+        lien('admin/index.php', 'Tableau de bord', 'home');
+        lien('admin/utilisateurs.php', 'Utilisateurs', 'users');
+        lien('admin/entreprises.php', 'Entreprises', 'building');
+        lien('admin/offres.php', 'Offres', 'briefcase');
+        lien('admin/categories.php', 'Catégories', 'grid');
     } elseif ($role === 'candidat') {
-        lien('candidat/index.php', 'Mon espace');
-        lien('candidat/profil.php', 'Profil candidat');
-        lien('candidat/offres.php', 'Offres d\'emploi');
-        lien('candidat/candidatures.php', 'Mes candidatures');
+        lien('candidat/index.php', 'Mon espace', 'home');
+        lien('candidat/profil.php', 'Profil candidat', 'user');
+        lien('candidat/offres.php', 'Offres d\'emploi', 'search');
+        lien('candidat/candidatures.php', 'Mes candidatures', 'send');
     } elseif ($role === 'entreprise') {
-        lien('entreprise/index.php', 'Mon espace');
-        lien('entreprise/profil.php', 'Mon entreprise');
-        lien('entreprise/offres.php', 'Mes offres');
-        lien('entreprise/candidatures.php', 'Candidatures reçues');
+        lien('entreprise/index.php', 'Mon espace', 'home');
+        lien('entreprise/profil.php', 'Mon entreprise', 'building');
+        lien('entreprise/offres.php', 'Mes offres', 'briefcase');
+        lien('entreprise/candidatures.php', 'Candidatures reçues', 'users');
     }
     ?>
+    </div>
     <div class="bas">
-        <?php lien('profil.php', 'Mon profil'); ?>
-        <?php lien('logout.php', 'Déconnexion'); ?>
+        <a class="profil-chip<?= $_SERVER['SCRIPT_NAME'] === APP_BASE . 'profil.php' ? ' actif' : '' ?>" href="<?= APP_BASE ?>profil.php">
+            <?= avatar($_SESSION['prenom'] ?? '') ?>
+            <span><b><?= e($_SESSION['prenom'] ?? '') ?></b><small>Mon profil</small></span>
+        </a>
+        <a class="deconnexion" href="<?= APP_BASE ?>logout.php"><?= ico('logout') ?><span>Déconnexion</span></a>
     </div>
 </nav>
+<div class="toasts" aria-live="polite"></div>

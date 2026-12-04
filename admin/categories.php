@@ -49,23 +49,26 @@ entete('Catégories');
 <body>
     <?php include '../includes/nav.php'; ?>
     <main>
-        <h1>Catégories d'emploi</h1>
-        <?php if ($message): ?><p class="bloc"><?= e($message) ?></p><?php endif; ?>
+        <div class="banniere banniere-simple"><h1>Catégories d'emploi</h1></div>
+        <?php if ($message): ?><p class="succes"><?= e($message) ?></p><?php endif; ?>
 
         <form method="post" class="bloc ligne">
             <input type="hidden" name="jeton" value="<?= e($_SESSION['jeton']) ?>">
             <input type="text" name="libelle" placeholder="Nouvelle catégorie" maxlength="80" required>
-            <button type="submit" name="action" value="ajouter">Ajouter</button>
+            <button type="submit" name="action" value="ajouter"><?= ico('plus') ?> Ajouter</button>
         </form>
 
+        <?php if (!$categories): ?><?= vide('Aucune catégorie', 'Ajoutez une première catégorie pour organiser les offres.') ?><?php endif; ?>
+
         <?php foreach ($categories as $c): ?>
-        <form method="post" class="bloc ligne">
+        <form method="post" class="bloc ligne cat-ligne">
+            <span class="ico-cat"><?= ico(ico_categorie($c['libelle'])) ?></span>
             <input type="hidden" name="jeton" value="<?= e($_SESSION['jeton']) ?>">
             <input type="hidden" name="id" value="<?= (int) $c['id_categorie'] ?>">
             <input type="text" name="libelle" value="<?= e($c['libelle']) ?>" maxlength="80" required>
-            <button type="submit" name="action" value="modifier" class="secondaire">Modifier</button>
+            <button type="submit" name="action" value="modifier" class="secondaire"><?= ico('edit') ?> Modifier</button>
             <button type="submit" name="action" value="supprimer" class="danger"
-                    onclick="return confirm('Supprimer cette catégorie ?');">Supprimer</button>
+                    onclick="return confirm('Supprimer cette catégorie ?');"><?= ico('trash') ?> Supprimer</button>
         </form>
         <?php endforeach; ?>
     </main>

@@ -209,9 +209,7 @@ entete($titrePage);
 <body>
     <?php include '../includes/nav.php'; ?>
     <main>
-        <div class="banniere">
-            <h1><?= e($titrePage) ?></h1>
-        </div>
+        <div class="banniere banniere-simple"><h1><?= e($titrePage) ?></h1></div>
 
         <?php if ($messageBlocage !== ''): ?>
             <p class="bloc discret"><?= e($messageBlocage) ?></p>
@@ -289,12 +287,12 @@ entete($titrePage);
                 </div>
 
                 <button class="bouton" type="submit">
-                    <?= $modification ? 'Enregistrer les modifications' : 'Publier l’offre' ?>
+                    <?= ico('check') ?> <?= $modification ? 'Enregistrer les modifications' : 'Publier l’offre' ?>
                 </button>
             </form>
         <?php endif; ?>
 
-        <p><a class="bouton secondaire" href="<?= e($urlOffres) ?>">Retour à mes offres</a></p>
+        <p><a class="bouton secondaire" href="<?= e($urlOffres) ?>"><?= ico('back') ?> Retour à mes offres</a></p>
     </main>
 </body>
 </html>

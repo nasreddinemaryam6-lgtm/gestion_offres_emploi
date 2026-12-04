@@ -38,28 +38,53 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 entete('Inscription');
 ?>
-<body>
-    <div class="auth">
-        <?php logo(); ?>
-        <div class="bloc">
+<body class="page-auth">
+    <aside class="auth-visuel" aria-hidden="true">
+        <?php logo('clair'); ?>
+        <div>
+            <img class="mascotte-auth" src="<?= APP_BASE ?>assets/logo.svg" alt="">
+            <h2>Rejoignez la plateforme qui fait avancer les carrières.</h2>
+            <p>Candidat ou recruteur, créez votre compte gratuitement en une minute.</p>
+            <ul class="auth-points">
+                <li><i><?= ico('check') ?></i>Profil professionnel et CV en ligne</li>
+                <li><i><?= ico('check') ?></i>Recherche et filtres avancés</li>
+                <li><i><?= ico('check') ?></i>Tableau de bord clair pour chaque rôle</li>
+            </ul>
+        </div>
+        <small>&copy; <?= APP_NOM ?></small>
+    </aside>
+
+    <div class="auth-formulaire">
+        <div class="auth">
+            <?php logo('mobile'); ?>
+            <a class="retour" href="<?= APP_BASE ?>index.php"><?= ico('back') ?> Retour à l'accueil</a>
             <h1>Créer un compte</h1>
-            <?php foreach ($erreurs as $erreur): ?><p class="erreur"><?= e($erreur) ?></p><?php endforeach; ?>
+            <p class="sous">Dites-nous qui vous êtes pour personnaliser votre espace.</p>
+            <?php foreach ($erreurs as $erreur): ?><p class="erreur" role="alert"><?= e($erreur) ?></p><?php endforeach; ?>
             <?php if ($succes): ?><p class="succes">Compte créé avec succès ! <a href="login.php">Se connecter</a></p><?php endif; ?>
             <form method="post">
-                <input type="text" name="nom" placeholder="Nom" value="<?= e($nom) ?>" required>
-                <input type="text" name="prenom" placeholder="Prénom" value="<?= e($prenom) ?>" required>
-                <input type="email" name="email" placeholder="E-mail" value="<?= e($email) ?>" required>
-                <input type="tel" name="telephone" placeholder="Téléphone" value="<?= e($telephone) ?>">
-                <input type="password" name="mot_de_passe" placeholder="Mot de passe (8 caractères minimum)" minlength="8" required>
-                <select name="role" required>
-                    <option value="">-- Je suis --</option>
-                    <option value="candidat">Candidat</option>
-                    <option value="entreprise">Entreprise</option>
-                </select>
+                <div class="choix-role" role="radiogroup" aria-label="Je suis">
+                    <label><input type="radio" name="role" value="candidat" <?= $role === 'candidat' ? 'checked' : '' ?> required>
+                        <span class="carte-role"><?= ico('user') ?>Candidat<small>Je cherche un emploi</small></span></label>
+                    <label><input type="radio" name="role" value="entreprise" <?= $role === 'entreprise' ? 'checked' : '' ?> required>
+                        <span class="carte-role"><?= ico('building') ?>Entreprise<small>Je recrute des talents</small></span></label>
+                </div>
+                <div class="duo">
+                    <label class="champ-icone"><span class="sr">Nom</span><?= ico('user') ?>
+                        <input type="text" name="nom" placeholder="Nom" value="<?= e($nom) ?>" required></label>
+                    <label class="champ-icone"><span class="sr">Prénom</span><?= ico('user') ?>
+                        <input type="text" name="prenom" placeholder="Prénom" value="<?= e($prenom) ?>" required></label>
+                </div>
+                <label class="champ-icone"><span class="sr">E-mail</span><?= ico('mail') ?>
+                    <input type="email" name="email" placeholder="E-mail" value="<?= e($email) ?>" required></label>
+                <label class="champ-icone"><span class="sr">Téléphone</span><?= ico('phone') ?>
+                    <input type="tel" name="telephone" placeholder="Téléphone" value="<?= e($telephone) ?>"></label>
+                <label class="champ-icone"><span class="sr">Mot de passe</span><?= ico('lock') ?>
+                    <input type="password" name="mot_de_passe" placeholder="Mot de passe (8 caractères minimum)" minlength="8" required></label>
                 <button type="submit">S'inscrire</button>
             </form>
+            <p class="bas-lien">Déjà inscrit ? <a href="login.php">Se connecter</a></p>
         </div>
-        <p>Déjà inscrit ? <a href="login.php">Se connecter</a></p>
     </div>
 </body>
 </html>
