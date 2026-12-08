@@ -621,3 +621,20 @@ body.page-auth { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 
     *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
     .rev { opacity: 1; transform: none; }
 }
+
+/* ===== Notifications ===== */
+.nav-badge { margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--p); color: #fff; font-style: normal; font-size: 11.5px; font-weight: 700; line-height: 20px; text-align: center; }
+.notif-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.notif { display: flex; align-items: center; gap: 14px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--bord); border-radius: var(--rayon); box-shadow: var(--ombre-s); }
+.notif.nonlue { border-left: 4px solid var(--p); background: var(--p-50); }
+.notif .ico-rond { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--p-50); color: var(--p); }
+.notif.nonlue .ico-rond { background: #fff; }
+.notif .ico-rond .ico { width: 19px; height: 19px; }
+.notif-corps { flex: 1; min-width: 0; }
+.notif-corps p { margin: 0 0 4px; font-weight: 600; }
+.notif-corps small { color: var(--gris); }
+.notif-voir { flex: none; }
+@media (max-width: 640px) {
+    .notif { flex-wrap: wrap; }
+    .notif-voir { margin-left: 52px; }
+}

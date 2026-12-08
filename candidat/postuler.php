@@ -3,6 +3,7 @@ require '../includes/auth.php';
 exigerRole('candidat');
 require '../config/db.php';
 require '../includes/app.php';
+require '../includes/notifications.php';
 
 // Jeton de protection CSRF
 if (empty($_SESSION['jeton'])) { $_SESSION['jeton'] = bin2hex(random_bytes(32)); }
@@ -49,6 +50,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $offre && $aUnCv && !$dejaPostule) 
                 'INSERT INTO candidature (id_candidat, id_offre, cv, lettre_motivation) VALUES (?, ?, ?, ?)'
             );
             $stmt->execute([$profil['id_candidat'], $offre['id_offre'], $profil['cv'], $lettre]);
+            $idNouvelle = (int) $pdo->lastInsertId();
+
+            // Notification pour l'entreprise qui a publié l'offre
+            $dest = $pdo->prepare('SELECT en.id_utilisateur FROM offre_emploi o
+                                   JOIN entreprise en ON en.id_entreprise = o.id_entreprise
+                                   WHERE o.id_offre = ?');
+            $dest->execute([$offre['id_offre']]);
+            $idEntrepriseUser = $dest->fetchColumn();
+            if ($idEntrepriseUser) {
+                notifier($pdo, $idEntrepriseUser, 'nouvelle_candidature',
+                    ($_SESSION['prenom'] ?? 'Un candidat') . ' a postulé à votre offre « ' . $offre['titre'] . ' ».',
+                    'entreprise/candidatures.php?voir=' . $idNouvelle);
+            }
             header('Location: candidatures.php?ok=1');
             exit;
         } catch (PDOException $ex) {

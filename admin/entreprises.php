@@ -3,6 +3,7 @@ require '../includes/auth.php';
 exigerRole('admin');
 require '../config/db.php';
 require '../includes/app.php';
+require '../includes/notifications.php';
 
 if (empty($_SESSION['jeton'])) {
     $_SESSION['jeton'] = bin2hex(random_bytes(32));
@@ -13,8 +14,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         die('Requête non valide.');
     }
     $etat = ($_POST['etat'] ?? '') === '1' ? 1 : 0;
+    $idEnt = (int) ($_POST['id'] ?? 0);
+    $avant = $pdo->prepare('SELECT id_utilisateur, nom, est_validee FROM entreprise WHERE id_entreprise = ?');
+    $avant->execute([$idEnt]);
+    $ent = $avant->fetch();
+
     $maj = $pdo->prepare('UPDATE entreprise SET est_validee = ? WHERE id_entreprise = ?');
-    $maj->execute([$etat, (int) ($_POST['id'] ?? 0)]);
+    $maj->execute([$etat, $idEnt]);
+
+    // Notification pour l'entreprise concernée
+    if ($ent && (int) $ent['est_validee'] !== $etat) {
+        if ($etat === 1) {
+            notifier($pdo, $ent['id_utilisateur'], 'entreprise_validee',
+                'Votre entreprise « ' . $ent['nom'] . ' » a été validée : vous pouvez publier des offres.', 'entreprise/offres.php');
+        } else {
+            notifier($pdo, $ent['id_utilisateur'], 'entreprise_retiree',
+                'La validation de votre entreprise « ' . $ent['nom'] . ' » a été retirée.', 'entreprise/profil.php');
+        }
+    }
     header('Location: entreprises.php');
     exit;
 }

@@ -16,8 +16,8 @@ function entete($titre) {
        . '<link rel="preconnect" href="https://fonts.googleapis.com">'
        . '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
        . '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">'
-       . '<link rel="stylesheet" href="' . APP_BASE . 'assets/style.css?v=4">'
-       . '<script src="' . APP_BASE . 'assets/ui.js?v=4" defer></script></head>';
+       . '<link rel="stylesheet" href="' . APP_BASE . 'assets/style.css?v=5">'
+       . '<script src="' . APP_BASE . 'assets/ui.js?v=5" defer></script></head>';
 }
 
 function logo($classe = '') {
@@ -67,6 +67,7 @@ function ico($nom, $classe = '') {
         'link'     => '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/>',
         'lock'     => '<rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
         'upload'   => '<path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>',
+        'bell'     => '<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21a2 2 0 0 0 4 0"/>',
         'tag'      => '<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.4"/>',
     ];
     $trace = $p[$nom] ?? $p['sparkle'];

@@ -1,12 +1,21 @@
 <?php
 require_once __DIR__ . '/app.php';
 
-function lien($chemin, $texte, $icone = 'grid') {
+function lien($chemin, $texte, $icone = 'grid', $badge = 0) {
     $actif = $_SERVER['SCRIPT_NAME'] === APP_BASE . $chemin ? ' class="actif" aria-current="page"' : '';
-    echo '<a' . $actif . ' href="' . APP_BASE . $chemin . '">' . ico($icone) . '<span>' . e($texte) . '</span></a>';
+    echo '<a' . $actif . ' href="' . APP_BASE . $chemin . '">' . ico($icone) . '<span>' . e($texte) . '</span>'
+       . ($badge > 0 ? '<em class="nav-badge" aria-label="' . (int) $badge . ' non lues">' . ($badge > 99 ? '99+' : (int) $badge) . '</em>' : '')
+       . '</a>';
 }
 
 $role = $_SESSION['role'] ?? '';
+
+// Nombre de notifications non lues (pour la cloche)
+require_once __DIR__ . '/notifications.php';
+$nbNotifs = 0;
+if (isset($pdo) && isset($_SESSION['id'])) {
+    $nbNotifs = compterNotifications($pdo, $_SESSION['id']);
+}
 $roleLibelle = ['admin' => 'Administrateur', 'candidat' => 'Candidat', 'entreprise' => 'Recruteur'][$role] ?? '';
 ?>
 <nav class="menu" aria-label="Navigation principale">
@@ -30,6 +39,9 @@ $roleLibelle = ['admin' => 'Administrateur', 'candidat' => 'Candidat', 'entrepri
         lien('entreprise/profil.php', 'Mon entreprise', 'building');
         lien('entreprise/offres.php', 'Mes offres', 'briefcase');
         lien('entreprise/candidatures.php', 'Candidatures reçues', 'users');
+    }
+    if ($role !== '') {
+        lien('notifications.php', 'Notifications', 'bell', $nbNotifs);
     }
     ?>
     </div>

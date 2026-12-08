@@ -1,6 +1,7 @@
 <?php
 require 'config/db.php';
 require 'includes/app.php';
+require 'includes/notifications.php';
 
 $erreurs = [];
 $succes = false;
@@ -31,6 +32,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 VALUES (?, ?, ?, ?, ?, ?)');
             $ajout->execute([$nom, $prenom, $email,
                 password_hash($motDePasse, PASSWORD_DEFAULT), $telephone, $role]);
+
+            // Prévenir les administrateurs d'une nouvelle entreprise
+            if ($role === 'entreprise') {
+                notifierAdmins($pdo, 'nouvelle_entreprise',
+                    'Nouvelle inscription entreprise : ' . $prenom . ' ' . $nom . '. Elle apparaîtra dans « Entreprises » après avoir complété son profil.',
+                    'admin/entreprises.php');
+            }
             $succes = true;
         }
     }

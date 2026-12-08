@@ -3,6 +3,7 @@ require '../includes/auth.php';
 exigerRole('entreprise');
 require '../config/db.php';
 require '../includes/app.php';
+require '../includes/notifications.php';
 
 // Jeton de protection CSRF
 if (empty($_SESSION['jeton'])) { $_SESSION['jeton'] = bin2hex(random_bytes(32)); }
@@ -35,14 +36,16 @@ if ($entreprise && $_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // La candidature doit concerner une offre de CETTE entreprise
     $stmt = $pdo->prepare(
-        'SELECT c.id_candidature
+        'SELECT c.id_candidature, c.statut AS ancien_statut, o.titre, p.id_utilisateur AS id_candidat_user
          FROM candidature c
-         JOIN offre_emploi o ON o.id_offre = c.id_offre
+         JOIN offre_emploi o    ON o.id_offre = c.id_offre
+         JOIN profil_candidat p ON p.id_candidat = c.id_candidat
          WHERE c.id_candidature = ? AND o.id_entreprise = ?'
     );
     $stmt->execute([$id_cand, $entreprise['id_entreprise']]);
+    $cand = $stmt->fetch();
 
-    if (!$stmt->fetch()) {
+    if (!$cand) {
         $erreur = 'Candidature introuvable.';
     } elseif (!array_key_exists($statut, $libelles)) {
         $erreur = 'Statut non valide.';
@@ -61,6 +64,15 @@ if ($entreprise && $_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($erreur === '') {
             $stmt = $pdo->prepare('UPDATE candidature SET statut = ?, date_entretien = ? WHERE id_candidature = ?');
             $stmt->execute([$statut, $dateEntretien, $id_cand]);
+
+            // Notification pour le candidat (si le statut a changé ou si un entretien est planifié)
+            if ($statut !== $cand['ancien_statut'] || $statut === 'entretien_planifie') {
+                $msg = 'Votre candidature pour « ' . $cand['titre'] . ' » est maintenant : ' . $libelles[$statut] . '.';
+                if ($dateEntretien) {
+                    $msg = 'Entretien planifié pour « ' . $cand['titre'] . ' » le ' . date('d/m/Y à H:i', strtotime($dateEntretien)) . '.';
+                }
+                notifier($pdo, $cand['id_candidat_user'], 'candidature_statut', $msg, 'candidat/candidatures.php');
+            }
             header('Location: candidatures.php?voir=' . $id_cand . '&ok=1' . $suffixe);
             exit;
         }
