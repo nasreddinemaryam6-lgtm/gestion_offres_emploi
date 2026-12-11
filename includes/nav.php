@@ -16,6 +16,14 @@ $nbNotifs = 0;
 if (isset($pdo) && isset($_SESSION['id'])) {
     $nbNotifs = compterNotifications($pdo, $_SESSION['id']);
 }
+// Photo du candidat (si elle existe) pour l'avatar du menu
+$photoMenu = null;
+if ($role === 'candidat' && isset($pdo) && isset($_SESSION['id'])) {
+    $st = $pdo->prepare('SELECT photo FROM profil_candidat WHERE id_utilisateur = ?');
+    $st->execute([$_SESSION['id']]);
+    $photoMenu = $st->fetchColumn() ?: null;
+}
+
 $roleLibelle = ['admin' => 'Administrateur', 'candidat' => 'Candidat', 'entreprise' => 'Recruteur'][$role] ?? '';
 ?>
 <nav class="menu" aria-label="Navigation principale">
@@ -47,7 +55,11 @@ $roleLibelle = ['admin' => 'Administrateur', 'candidat' => 'Candidat', 'entrepri
     </div>
     <div class="bas">
         <a class="profil-chip<?= $_SERVER['SCRIPT_NAME'] === APP_BASE . 'profil.php' ? ' actif' : '' ?>" href="<?= APP_BASE ?>profil.php">
-            <?= avatar($_SESSION['prenom'] ?? '') ?>
+            <?php if ($photoMenu): ?>
+                <img class="avatar" style="object-fit:cover" src="<?= e(APP_BASE . $photoMenu) ?>" alt="">
+            <?php else: ?>
+                <?= avatar($_SESSION['prenom'] ?? '') ?>
+            <?php endif; ?>
             <span><b><?= e($_SESSION['prenom'] ?? '') ?></b><small>Mon profil</small></span>
         </a>
         <a class="deconnexion" href="<?= APP_BASE ?>logout.php"><?= ico('logout') ?><span>Déconnexion</span></a>
